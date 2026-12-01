@@ -1,0 +1,301 @@
+raw_id,theme_id,product_line_code,theme_name
+R0001,MOB-04,MOB,Multi-language support in the mobile app
+R0002,INT-03,INT,Native Salesforce integration
+R0003,MOB-06,MOB,Approve requests from the mobile app
+R0004,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0005,RPT-03,RPT,Export reports to Excel with filters kept
+R0006,INT-04,INT,ServiceNow ticketing integration
+R0007,ADM-01,ADM,Custom roles with granular permissions
+R0008,INT-01,INT,Public REST API with higher rate limits
+R0009,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0010,RPT-03,RPT,Export reports to Excel with filters kept
+R0011,WFL-02,WFL,Auto-assign tasks based on rules
+R0012,MOB-01,MOB,Offline mode in the mobile app
+R0013,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0014,ADM-01,ADM,Custom roles with granular permissions
+R0015,ADM-01,ADM,Custom roles with granular permissions
+R0016,ADM-04,ADM,Audit log of admin changes
+R0017,MOB-01,MOB,Offline mode in the mobile app
+R0018,MOB-02,MOB,Photo capture with annotations
+R0019,MOB-02,MOB,Photo capture with annotations
+R0020,RPT-04,RPT,Benchmarking against industry peers
+R0021,RPT-03,RPT,Export reports to Excel with filters kept
+R0022,INT-06,INT,API key management per environment
+R0023,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0024,WFL-02,WFL,Auto-assign tasks based on rules
+R0025,WFL-02,WFL,Auto-assign tasks based on rules
+R0026,MOB-02,MOB,Photo capture with annotations
+R0027,ADM-06,ADM,Automatic user deprovisioning via SCIM
+R0028,MOB-02,MOB,Photo capture with annotations
+R0029,WFL-02,WFL,Auto-assign tasks based on rules
+R0030,MOB-02,MOB,Photo capture with annotations
+R0031,INT-06,INT,API key management per environment
+R0032,INT-05,INT,HRIS sync with Workday for user records
+R0033,ADM-01,ADM,Custom roles with granular permissions
+R0034,MOB-02,MOB,Photo capture with annotations
+R0035,MOB-02,MOB,Photo capture with annotations
+R0036,ADM-02,ADM,SSO login with Okta / Azure AD
+R0037,WFL-05,WFL,Bulk actions on queue items
+R0038,ADM-01,ADM,Custom roles with granular permissions
+R0039,INT-05,INT,HRIS sync with Workday for user records
+R0040,MOB-03,MOB,Customisable push notifications
+R0041,INT-04,INT,ServiceNow ticketing integration
+R0042,ADM-02,ADM,SSO login with Okta / Azure AD
+R0043,ADM-01,ADM,Custom roles with granular permissions
+R0044,RPT-02,RPT,Custom dashboard builder
+R0045,INT-06,INT,API key management per environment
+R0046,RPT-03,RPT,Export reports to Excel with filters kept
+R0047,WFL-04,WFL,Recurring task templates
+R0048,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0049,INT-05,INT,HRIS sync with Workday for user records
+R0050,MOB-02,MOB,Photo capture with annotations
+R0051,MOB-04,MOB,Multi-language support in the mobile app
+R0052,WFL-02,WFL,Auto-assign tasks based on rules
+R0053,ADM-01,ADM,Custom roles with granular permissions
+R0054,ADM-01,ADM,Custom roles with granular permissions
+R0055,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0056,WFL-02,WFL,Auto-assign tasks based on rules
+R0057,WFL-02,WFL,Auto-assign tasks based on rules
+R0058,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0059,WFL-01,WFL,Configurable approval workflows
+R0060,RPT-03,RPT,Export reports to Excel with filters kept
+R0061,ADM-06,ADM,Automatic user deprovisioning via SCIM
+R0062,INT-06,INT,API key management per environment
+R0063,ADM-01,ADM,Custom roles with granular permissions
+R0064,INT-01,INT,Public REST API with higher rate limits
+R0065,MOB-02,MOB,Photo capture with annotations
+R0066,INT-02,INT,Webhooks for real-time events
+R0067,WFL-03,WFL,SLA escalation alerts
+R0068,MOB-04,MOB,Multi-language support in the mobile app
+R0069,ADM-01,ADM,Custom roles with granular permissions
+R0070,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0071,RPT-03,RPT,Export reports to Excel with filters kept
+R0072,RPT-02,RPT,Custom dashboard builder
+R0073,ADM-04,ADM,Audit log of admin changes
+R0074,ADM-01,ADM,Custom roles with granular permissions
+R0075,RPT-02,RPT,Custom dashboard builder
+R0076,ADM-01,ADM,Custom roles with granular permissions
+R0077,ADM-01,ADM,Custom roles with granular permissions
+R0078,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0079,MOB-04,MOB,Multi-language support in the mobile app
+R0080,INT-04,INT,ServiceNow ticketing integration
+R0081,INT-05,INT,HRIS sync with Workday for user records
+R0082,MOB-03,MOB,Customisable push notifications
+R0083,INT-05,INT,HRIS sync with Workday for user records
+R0084,WFL-05,WFL,Bulk actions on queue items
+R0085,ADM-06,ADM,Automatic user deprovisioning via SCIM
+R0086,ADM-01,ADM,Custom roles with granular permissions
+R0087,ADM-02,ADM,SSO login with Okta / Azure AD
+R0088,RPT-01,RPT,Scheduled email reports
+R0089,WFL-04,WFL,Recurring task templates
+R0090,MOB-02,MOB,Photo capture with annotations
+R0091,MOB-02,MOB,Photo capture with annotations
+R0092,ADM-01,ADM,Custom roles with granular permissions
+R0093,MOB-02,MOB,Photo capture with annotations
+R0094,MOB-02,MOB,Photo capture with annotations
+R0095,MOB-03,MOB,Customisable push notifications
+R0096,ADM-01,ADM,Custom roles with granular permissions
+R0097,MOB-01,MOB,Offline mode in the mobile app
+R0098,WFL-03,WFL,SLA escalation alerts
+R0099,WFL-05,WFL,Bulk actions on queue items
+R0100,ADM-06,ADM,Automatic user deprovisioning via SCIM
+R0101,MOB-02,MOB,Photo capture with annotations
+R0102,ADM-04,ADM,Audit log of admin changes
+R0103,ADM-01,ADM,Custom roles with granular permissions
+R0104,MOB-03,MOB,Customisable push notifications
+R0105,RPT-03,RPT,Export reports to Excel with filters kept
+R0106,RPT-03,RPT,Export reports to Excel with filters kept
+R0107,ADM-01,ADM,Custom roles with granular permissions
+R0108,RPT-03,RPT,Export reports to Excel with filters kept
+R0109,RPT-03,RPT,Export reports to Excel with filters kept
+R0110,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0111,INT-04,INT,ServiceNow ticketing integration
+R0112,MOB-02,MOB,Photo capture with annotations
+R0113,ADM-01,ADM,Custom roles with granular permissions
+R0114,MOB-02,MOB,Photo capture with annotations
+R0115,MOB-03,MOB,Customisable push notifications
+R0116,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0117,RPT-01,RPT,Scheduled email reports
+R0118,MOB-02,MOB,Photo capture with annotations
+R0119,MOB-02,MOB,Photo capture with annotations
+R0120,WFL-04,WFL,Recurring task templates
+R0121,WFL-05,WFL,Bulk actions on queue items
+R0122,MOB-02,MOB,Photo capture with annotations
+R0123,MOB-02,MOB,Photo capture with annotations
+R0124,ADM-02,ADM,SSO login with Okta / Azure AD
+R0125,RPT-03,RPT,Export reports to Excel with filters kept
+R0126,RPT-03,RPT,Export reports to Excel with filters kept
+R0127,INT-05,INT,HRIS sync with Workday for user records
+R0128,WFL-01,WFL,Configurable approval workflows
+R0129,WFL-05,WFL,Bulk actions on queue items
+R0130,MOB-04,MOB,Multi-language support in the mobile app
+R0131,MOB-06,MOB,Approve requests from the mobile app
+R0132,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0133,ADM-01,ADM,Custom roles with granular permissions
+R0134,ADM-01,ADM,Custom roles with granular permissions
+R0135,WFL-02,WFL,Auto-assign tasks based on rules
+R0136,ADM-01,ADM,Custom roles with granular permissions
+R0137,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0138,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0139,RPT-03,RPT,Export reports to Excel with filters kept
+R0140,ADM-06,ADM,Automatic user deprovisioning via SCIM
+R0141,RPT-03,RPT,Export reports to Excel with filters kept
+R0142,MOB-01,MOB,Offline mode in the mobile app
+R0143,INT-02,INT,Webhooks for real-time events
+R0144,MOB-03,MOB,Customisable push notifications
+R0145,RPT-03,RPT,Export reports to Excel with filters kept
+R0146,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0147,WFL-02,WFL,Auto-assign tasks based on rules
+R0148,MOB-02,MOB,Photo capture with annotations
+R0149,RPT-05,RPT,Trend and year-over-year comparison
+R0150,WFL-04,WFL,Recurring task templates
+R0151,WFL-04,WFL,Recurring task templates
+R0152,WFL-02,WFL,Auto-assign tasks based on rules
+R0153,MOB-03,MOB,Customisable push notifications
+R0154,ADM-01,ADM,Custom roles with granular permissions
+R0155,WFL-02,WFL,Auto-assign tasks based on rules
+R0156,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0157,ADM-02,ADM,SSO login with Okta / Azure AD
+R0158,ADM-01,ADM,Custom roles with granular permissions
+R0159,WFL-02,WFL,Auto-assign tasks based on rules
+R0160,MOB-04,MOB,Multi-language support in the mobile app
+R0161,MOB-04,MOB,Multi-language support in the mobile app
+R0162,ADM-04,ADM,Audit log of admin changes
+R0163,ADM-04,ADM,Audit log of admin changes
+R0164,ADM-01,ADM,Custom roles with granular permissions
+R0165,MOB-02,MOB,Photo capture with annotations
+R0166,RPT-03,RPT,Export reports to Excel with filters kept
+R0167,INT-04,INT,ServiceNow ticketing integration
+R0168,INT-04,INT,ServiceNow ticketing integration
+R0169,RPT-03,RPT,Export reports to Excel with filters kept
+R0170,INT-04,INT,ServiceNow ticketing integration
+R0171,WFL-02,WFL,Auto-assign tasks based on rules
+R0172,WFL-03,WFL,SLA escalation alerts
+R0173,MOB-02,MOB,Photo capture with annotations
+R0174,MOB-04,MOB,Multi-language support in the mobile app
+R0175,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0176,MOB-04,MOB,Multi-language support in the mobile app
+R0177,MOB-04,MOB,Multi-language support in the mobile app
+R0178,INT-01,INT,Public REST API with higher rate limits
+R0179,RPT-02,RPT,Custom dashboard builder
+R0180,INT-04,INT,ServiceNow ticketing integration
+R0181,MOB-04,MOB,Multi-language support in the mobile app
+R0182,MOB-04,MOB,Multi-language support in the mobile app
+R0183,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0184,ADM-01,ADM,Custom roles with granular permissions
+R0185,INT-04,INT,ServiceNow ticketing integration
+R0186,RPT-03,RPT,Export reports to Excel with filters kept
+R0187,MOB-03,MOB,Customisable push notifications
+R0188,WFL-03,WFL,SLA escalation alerts
+R0189,INT-01,INT,Public REST API with higher rate limits
+R0190,ADM-01,ADM,Custom roles with granular permissions
+R0191,MOB-06,MOB,Approve requests from the mobile app
+R0192,INT-02,INT,Webhooks for real-time events
+R0193,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0194,INT-02,INT,Webhooks for real-time events
+R0195,MOB-02,MOB,Photo capture with annotations
+R0196,WFL-02,WFL,Auto-assign tasks based on rules
+R0197,MOB-04,MOB,Multi-language support in the mobile app
+R0198,MOB-01,MOB,Offline mode in the mobile app
+R0199,MOB-04,MOB,Multi-language support in the mobile app
+R0200,ADM-04,ADM,Audit log of admin changes
+R0201,ADM-01,ADM,Custom roles with granular permissions
+R0202,ADM-06,ADM,Automatic user deprovisioning via SCIM
+R0203,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0204,MOB-02,MOB,Photo capture with annotations
+R0205,MOB-04,MOB,Multi-language support in the mobile app
+R0206,INT-04,INT,ServiceNow ticketing integration
+R0207,WFL-04,WFL,Recurring task templates
+R0208,ADM-04,ADM,Audit log of admin changes
+R0209,ADM-01,ADM,Custom roles with granular permissions
+R0210,RPT-03,RPT,Export reports to Excel with filters kept
+R0211,ADM-01,ADM,Custom roles with granular permissions
+R0212,RPT-02,RPT,Custom dashboard builder
+R0213,ADM-02,ADM,SSO login with Okta / Azure AD
+R0214,MOB-02,MOB,Photo capture with annotations
+R0215,MOB-04,MOB,Multi-language support in the mobile app
+R0216,ADM-01,ADM,Custom roles with granular permissions
+R0217,ADM-01,ADM,Custom roles with granular permissions
+R0218,WFL-05,WFL,Bulk actions on queue items
+R0219,WFL-03,WFL,SLA escalation alerts
+R0220,ADM-01,ADM,Custom roles with granular permissions
+R0221,ADM-01,ADM,Custom roles with granular permissions
+R0222,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0223,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0224,ADM-01,ADM,Custom roles with granular permissions
+R0225,MOB-04,MOB,Multi-language support in the mobile app
+R0226,MOB-02,MOB,Photo capture with annotations
+R0227,ADM-01,ADM,Custom roles with granular permissions
+R0228,MOB-04,MOB,Multi-language support in the mobile app
+R0229,INT-06,INT,API key management per environment
+R0230,MOB-02,MOB,Photo capture with annotations
+R0231,WFL-05,WFL,Bulk actions on queue items
+R0232,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0233,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0234,MOB-04,MOB,Multi-language support in the mobile app
+R0235,MOB-02,MOB,Photo capture with annotations
+R0236,MOB-04,MOB,Multi-language support in the mobile app
+R0237,MOB-04,MOB,Multi-language support in the mobile app
+R0238,INT-06,INT,API key management per environment
+R0239,INT-05,INT,HRIS sync with Workday for user records
+R0240,RPT-03,RPT,Export reports to Excel with filters kept
+R0241,WFL-05,WFL,Bulk actions on queue items
+R0242,RPT-02,RPT,Custom dashboard builder
+R0243,RPT-03,RPT,Export reports to Excel with filters kept
+R0244,MOB-02,MOB,Photo capture with annotations
+R0245,MOB-04,MOB,Multi-language support in the mobile app
+R0246,INT-02,INT,Webhooks for real-time events
+R0247,MOB-02,MOB,Photo capture with annotations
+R0248,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0249,WFL-01,WFL,Configurable approval workflows
+R0250,MOB-02,MOB,Photo capture with annotations
+R0251,MOB-02,MOB,Photo capture with annotations
+R0252,ADM-01,ADM,Custom roles with granular permissions
+R0253,WFL-02,WFL,Auto-assign tasks based on rules
+R0254,MOB-02,MOB,Photo capture with annotations
+R0255,MOB-04,MOB,Multi-language support in the mobile app
+R0256,MOB-02,MOB,Photo capture with annotations
+R0257,MOB-02,MOB,Photo capture with annotations
+R0258,RPT-03,RPT,Export reports to Excel with filters kept
+R0259,ADM-01,ADM,Custom roles with granular permissions
+R0260,ADM-02,ADM,SSO login with Okta / Azure AD
+R0261,WFL-04,WFL,Recurring task templates
+R0262,ADM-01,ADM,Custom roles with granular permissions
+R0263,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0264,RPT-05,RPT,Trend and year-over-year comparison
+R0265,WFL-02,WFL,Auto-assign tasks based on rules
+R0266,MOB-02,MOB,Photo capture with annotations
+R0267,MOB-02,MOB,Photo capture with annotations
+R0268,INT-01,INT,Public REST API with higher rate limits
+R0269,MOB-02,MOB,Photo capture with annotations
+R0270,ADM-02,ADM,SSO login with Okta / Azure AD
+R0271,RPT-01,RPT,Scheduled email reports
+R0272,INT-02,INT,Webhooks for real-time events
+R0273,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0274,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0275,INT-06,INT,API key management per environment
+R0276,MOB-04,MOB,Multi-language support in the mobile app
+R0277,MOB-02,MOB,Photo capture with annotations
+R0278,WFL-04,WFL,Recurring task templates
+R0279,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0280,INT-02,INT,Webhooks for real-time events
+R0281,RPT-03,RPT,Export reports to Excel with filters kept
+R0282,INT-01,INT,Public REST API with higher rate limits
+R0283,RPT-03,RPT,Export reports to Excel with filters kept
+R0284,INT-02,INT,Webhooks for real-time events
+R0285,WFL-02,WFL,Auto-assign tasks based on rules
+R0286,ADM-01,ADM,Custom roles with granular permissions
+R0287,INT-02,INT,Webhooks for real-time events
+R0288,MOB-04,MOB,Multi-language support in the mobile app
+R0289,MOB-04,MOB,Multi-language support in the mobile app
+R0290,MOB-06,MOB,Approve requests from the mobile app
+R0291,ADM-01,ADM,Custom roles with granular permissions
+R0292,ADM-01,ADM,Custom roles with granular permissions
+R0293,INT-02,INT,Webhooks for real-time events
+R0294,ADM-01,ADM,Custom roles with granular permissions
+R0295,INT-06,INT,API key management per environment
+R0296,ADM-01,ADM,Custom roles with granular permissions
+R0297,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0298,INT-06,INT,API key management per environment
+R0299,ADM-01,ADM,Custom roles with granular permissions
+R0300,ADM-02,ADM,SSO login with Okta / Azure AD

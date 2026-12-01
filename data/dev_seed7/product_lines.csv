@@ -1,0 +1,6 @@
+code,product_line,lead,scope
+ADM,Admin & Access,Priya Raman,"Users, roles, permissions, SSO, provisioning, admin audit trail"
+RPT,Reporting & Analytics,Marcus Chen,"Dashboards, reports, exports, trends, benchmarks, data warehouse feeds"
+INT,Integrations & API,Elena Ruiz,"Public API, webhooks, CRM/ITSM/HRIS connectors, API keys"
+WFL,Workflow & Automation,David Okafor,"Approvals, assignment rules, SLAs, task templates, bulk actions, alerts"
+MOB,Mobile & Field Experience,Aisha Khan,"Mobile app: offline, capture, push notifications, language, accessibility"

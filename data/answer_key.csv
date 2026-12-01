@@ -1,0 +1,301 @@
+raw_id,theme_id,product_line_code,theme_name
+R0001,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0002,WFL-04,WFL,Recurring task templates
+R0003,INT-03,INT,Native Salesforce integration
+R0004,ADM-04,ADM,Audit log of admin changes
+R0005,INT-06,INT,API key management per environment
+R0006,MOB-01,MOB,Offline mode in the mobile app
+R0007,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0008,MOB-02,MOB,Photo capture with annotations
+R0009,INT-05,INT,HRIS sync with Workday for user records
+R0010,INT-02,INT,Webhooks for real-time events
+R0011,RPT-04,RPT,Benchmarking against industry peers
+R0012,MOB-01,MOB,Offline mode in the mobile app
+R0013,RPT-01,RPT,Scheduled email reports
+R0014,MOB-04,MOB,Multi-language support in the mobile app
+R0015,MOB-02,MOB,Photo capture with annotations
+R0016,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0017,INT-02,INT,Webhooks for real-time events
+R0018,INT-05,INT,HRIS sync with Workday for user records
+R0019,MOB-02,MOB,Photo capture with annotations
+R0020,INT-02,INT,Webhooks for real-time events
+R0021,ADM-06,ADM,Automatic user deprovisioning via SCIM
+R0022,INT-01,INT,Public REST API with higher rate limits
+R0023,MOB-02,MOB,Photo capture with annotations
+R0024,WFL-01,WFL,Configurable approval workflows
+R0025,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0026,WFL-02,WFL,Auto-assign tasks based on rules
+R0027,RPT-02,RPT,Custom dashboard builder
+R0028,INT-05,INT,HRIS sync with Workday for user records
+R0029,RPT-01,RPT,Scheduled email reports
+R0030,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0031,RPT-01,RPT,Scheduled email reports
+R0032,WFL-01,WFL,Configurable approval workflows
+R0033,RPT-04,RPT,Benchmarking against industry peers
+R0034,RPT-05,RPT,Trend and year-over-year comparison
+R0035,WFL-02,WFL,Auto-assign tasks based on rules
+R0036,ADM-04,ADM,Audit log of admin changes
+R0037,RPT-01,RPT,Scheduled email reports
+R0038,INT-01,INT,Public REST API with higher rate limits
+R0039,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0040,MOB-02,MOB,Photo capture with annotations
+R0041,INT-01,INT,Public REST API with higher rate limits
+R0042,RPT-02,RPT,Custom dashboard builder
+R0043,INT-01,INT,Public REST API with higher rate limits
+R0044,RPT-01,RPT,Scheduled email reports
+R0045,INT-02,INT,Webhooks for real-time events
+R0046,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0047,MOB-02,MOB,Photo capture with annotations
+R0048,INT-01,INT,Public REST API with higher rate limits
+R0049,RPT-01,RPT,Scheduled email reports
+R0050,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0051,RPT-01,RPT,Scheduled email reports
+R0052,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0053,RPT-01,RPT,Scheduled email reports
+R0054,WFL-04,WFL,Recurring task templates
+R0055,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0056,RPT-04,RPT,Benchmarking against industry peers
+R0057,INT-05,INT,HRIS sync with Workday for user records
+R0058,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0059,MOB-04,MOB,Multi-language support in the mobile app
+R0060,RPT-02,RPT,Custom dashboard builder
+R0061,RPT-01,RPT,Scheduled email reports
+R0062,RPT-01,RPT,Scheduled email reports
+R0063,RPT-01,RPT,Scheduled email reports
+R0064,MOB-03,MOB,Customisable push notifications
+R0065,RPT-01,RPT,Scheduled email reports
+R0066,MOB-03,MOB,Customisable push notifications
+R0067,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0068,INT-01,INT,Public REST API with higher rate limits
+R0069,RPT-04,RPT,Benchmarking against industry peers
+R0070,MOB-04,MOB,Multi-language support in the mobile app
+R0071,RPT-01,RPT,Scheduled email reports
+R0072,ADM-04,ADM,Audit log of admin changes
+R0073,RPT-01,RPT,Scheduled email reports
+R0074,WFL-01,WFL,Configurable approval workflows
+R0075,WFL-05,WFL,Bulk actions on queue items
+R0076,WFL-01,WFL,Configurable approval workflows
+R0077,WFL-04,WFL,Recurring task templates
+R0078,ADM-02,ADM,SSO login with Okta / Azure AD
+R0079,RPT-01,RPT,Scheduled email reports
+R0080,MOB-04,MOB,Multi-language support in the mobile app
+R0081,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0082,INT-04,INT,ServiceNow ticketing integration
+R0083,RPT-05,RPT,Trend and year-over-year comparison
+R0084,RPT-04,RPT,Benchmarking against industry peers
+R0085,ADM-01,ADM,Custom roles with granular permissions
+R0086,RPT-01,RPT,Scheduled email reports
+R0087,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0088,INT-01,INT,Public REST API with higher rate limits
+R0089,INT-06,INT,API key management per environment
+R0090,RPT-04,RPT,Benchmarking against industry peers
+R0091,RPT-01,RPT,Scheduled email reports
+R0092,RPT-04,RPT,Benchmarking against industry peers
+R0093,INT-01,INT,Public REST API with higher rate limits
+R0094,ADM-04,ADM,Audit log of admin changes
+R0095,RPT-01,RPT,Scheduled email reports
+R0096,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0097,RPT-04,RPT,Benchmarking against industry peers
+R0098,RPT-01,RPT,Scheduled email reports
+R0099,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0100,ADM-04,ADM,Audit log of admin changes
+R0101,ADM-01,ADM,Custom roles with granular permissions
+R0102,WFL-02,WFL,Auto-assign tasks based on rules
+R0103,RPT-01,RPT,Scheduled email reports
+R0104,WFL-02,WFL,Auto-assign tasks based on rules
+R0105,WFL-04,WFL,Recurring task templates
+R0106,WFL-05,WFL,Bulk actions on queue items
+R0107,INT-02,INT,Webhooks for real-time events
+R0108,RPT-01,RPT,Scheduled email reports
+R0109,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0110,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0111,RPT-04,RPT,Benchmarking against industry peers
+R0112,WFL-02,WFL,Auto-assign tasks based on rules
+R0113,MOB-01,MOB,Offline mode in the mobile app
+R0114,ADM-04,ADM,Audit log of admin changes
+R0115,RPT-05,RPT,Trend and year-over-year comparison
+R0116,INT-06,INT,API key management per environment
+R0117,WFL-02,WFL,Auto-assign tasks based on rules
+R0118,MOB-01,MOB,Offline mode in the mobile app
+R0119,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0120,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0121,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0122,RPT-01,RPT,Scheduled email reports
+R0123,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0124,RPT-05,RPT,Trend and year-over-year comparison
+R0125,INT-06,INT,API key management per environment
+R0126,RPT-02,RPT,Custom dashboard builder
+R0127,RPT-02,RPT,Custom dashboard builder
+R0128,WFL-02,WFL,Auto-assign tasks based on rules
+R0129,ADM-01,ADM,Custom roles with granular permissions
+R0130,MOB-02,MOB,Photo capture with annotations
+R0131,INT-01,INT,Public REST API with higher rate limits
+R0132,WFL-05,WFL,Bulk actions on queue items
+R0133,MOB-03,MOB,Customisable push notifications
+R0134,INT-06,INT,API key management per environment
+R0135,MOB-06,MOB,Approve requests from the mobile app
+R0136,INT-06,INT,API key management per environment
+R0137,RPT-05,RPT,Trend and year-over-year comparison
+R0138,WFL-04,WFL,Recurring task templates
+R0139,WFL-04,WFL,Recurring task templates
+R0140,INT-04,INT,ServiceNow ticketing integration
+R0141,INT-01,INT,Public REST API with higher rate limits
+R0142,ADM-05,ADM,Regional / group-level admin delegation
+R0143,RPT-02,RPT,Custom dashboard builder
+R0144,MOB-04,MOB,Multi-language support in the mobile app
+R0145,WFL-05,WFL,Bulk actions on queue items
+R0146,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0147,INT-01,INT,Public REST API with higher rate limits
+R0148,RPT-02,RPT,Custom dashboard builder
+R0149,ADM-02,ADM,SSO login with Okta / Azure AD
+R0150,RPT-02,RPT,Custom dashboard builder
+R0151,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0152,RPT-05,RPT,Trend and year-over-year comparison
+R0153,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0154,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0155,INT-06,INT,API key management per environment
+R0156,INT-04,INT,ServiceNow ticketing integration
+R0157,INT-04,INT,ServiceNow ticketing integration
+R0158,RPT-04,RPT,Benchmarking against industry peers
+R0159,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0160,MOB-04,MOB,Multi-language support in the mobile app
+R0161,RPT-01,RPT,Scheduled email reports
+R0162,ADM-05,ADM,Regional / group-level admin delegation
+R0163,MOB-02,MOB,Photo capture with annotations
+R0164,RPT-01,RPT,Scheduled email reports
+R0165,ADM-01,ADM,Custom roles with granular permissions
+R0166,ADM-06,ADM,Automatic user deprovisioning via SCIM
+R0167,INT-02,INT,Webhooks for real-time events
+R0168,RPT-01,RPT,Scheduled email reports
+R0169,WFL-05,WFL,Bulk actions on queue items
+R0170,INT-04,INT,ServiceNow ticketing integration
+R0171,MOB-01,MOB,Offline mode in the mobile app
+R0172,RPT-02,RPT,Custom dashboard builder
+R0173,INT-05,INT,HRIS sync with Workday for user records
+R0174,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0175,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0176,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0177,RPT-01,RPT,Scheduled email reports
+R0178,MOB-02,MOB,Photo capture with annotations
+R0179,RPT-01,RPT,Scheduled email reports
+R0180,INT-05,INT,HRIS sync with Workday for user records
+R0181,RPT-04,RPT,Benchmarking against industry peers
+R0182,RPT-02,RPT,Custom dashboard builder
+R0183,WFL-05,WFL,Bulk actions on queue items
+R0184,INT-02,INT,Webhooks for real-time events
+R0185,ADM-02,ADM,SSO login with Okta / Azure AD
+R0186,INT-01,INT,Public REST API with higher rate limits
+R0187,WFL-02,WFL,Auto-assign tasks based on rules
+R0188,RPT-04,RPT,Benchmarking against industry peers
+R0189,WFL-05,WFL,Bulk actions on queue items
+R0190,RPT-02,RPT,Custom dashboard builder
+R0191,RPT-02,RPT,Custom dashboard builder
+R0192,MOB-04,MOB,Multi-language support in the mobile app
+R0193,ADM-04,ADM,Audit log of admin changes
+R0194,RPT-01,RPT,Scheduled email reports
+R0195,RPT-01,RPT,Scheduled email reports
+R0196,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0197,INT-05,INT,HRIS sync with Workday for user records
+R0198,RPT-01,RPT,Scheduled email reports
+R0199,WFL-02,WFL,Auto-assign tasks based on rules
+R0200,RPT-03,RPT,Export reports to Excel with filters kept
+R0201,INT-04,INT,ServiceNow ticketing integration
+R0202,ADM-01,ADM,Custom roles with granular permissions
+R0203,INT-01,INT,Public REST API with higher rate limits
+R0204,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0205,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0206,INT-04,INT,ServiceNow ticketing integration
+R0207,ADM-02,ADM,SSO login with Okta / Azure AD
+R0208,ADM-04,ADM,Audit log of admin changes
+R0209,ADM-06,ADM,Automatic user deprovisioning via SCIM
+R0210,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0211,INT-04,INT,ServiceNow ticketing integration
+R0212,INT-03,INT,Native Salesforce integration
+R0213,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0214,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0215,RPT-03,RPT,Export reports to Excel with filters kept
+R0216,RPT-04,RPT,Benchmarking against industry peers
+R0217,RPT-01,RPT,Scheduled email reports
+R0218,INT-02,INT,Webhooks for real-time events
+R0219,WFL-05,WFL,Bulk actions on queue items
+R0220,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0221,ADM-01,ADM,Custom roles with granular permissions
+R0222,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0223,RPT-04,RPT,Benchmarking against industry peers
+R0224,MOB-06,MOB,Approve requests from the mobile app
+R0225,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0226,RPT-02,RPT,Custom dashboard builder
+R0227,WFL-02,WFL,Auto-assign tasks based on rules
+R0228,RPT-04,RPT,Benchmarking against industry peers
+R0229,RPT-04,RPT,Benchmarking against industry peers
+R0230,INT-03,INT,Native Salesforce integration
+R0231,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0232,MOB-04,MOB,Multi-language support in the mobile app
+R0233,RPT-02,RPT,Custom dashboard builder
+R0234,RPT-02,RPT,Custom dashboard builder
+R0235,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0236,MOB-06,MOB,Approve requests from the mobile app
+R0237,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0238,RPT-04,RPT,Benchmarking against industry peers
+R0239,RPT-01,RPT,Scheduled email reports
+R0240,ADM-01,ADM,Custom roles with granular permissions
+R0241,INT-05,INT,HRIS sync with Workday for user records
+R0242,RPT-01,RPT,Scheduled email reports
+R0243,RPT-05,RPT,Trend and year-over-year comparison
+R0244,RPT-05,RPT,Trend and year-over-year comparison
+R0245,RPT-02,RPT,Custom dashboard builder
+R0246,MOB-03,MOB,Customisable push notifications
+R0247,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0248,ADM-01,ADM,Custom roles with granular permissions
+R0249,RPT-01,RPT,Scheduled email reports
+R0250,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0251,RPT-01,RPT,Scheduled email reports
+R0252,RPT-01,RPT,Scheduled email reports
+R0253,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0254,INT-01,INT,Public REST API with higher rate limits
+R0255,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0256,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0257,MOB-02,MOB,Photo capture with annotations
+R0258,RPT-02,RPT,Custom dashboard builder
+R0259,RPT-03,RPT,Export reports to Excel with filters kept
+R0260,ADM-05,ADM,Regional / group-level admin delegation
+R0261,INT-04,INT,ServiceNow ticketing integration
+R0262,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0263,INT-01,INT,Public REST API with higher rate limits
+R0264,WFL-02,WFL,Auto-assign tasks based on rules
+R0265,INT-02,INT,Webhooks for real-time events
+R0266,ADM-05,ADM,Regional / group-level admin delegation
+R0267,MOB-02,MOB,Photo capture with annotations
+R0268,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0269,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0270,INT-06,INT,API key management per environment
+R0271,INT-01,INT,Public REST API with higher rate limits
+R0272,INT-03,INT,Native Salesforce integration
+R0273,RPT-04,RPT,Benchmarking against industry peers
+R0274,INT-06,INT,API key management per environment
+R0275,RPT-01,RPT,Scheduled email reports
+R0276,ADM-04,ADM,Audit log of admin changes
+R0277,MOB-02,MOB,Photo capture with annotations
+R0278,INT-04,INT,ServiceNow ticketing integration
+R0279,RPT-01,RPT,Scheduled email reports
+R0280,WFL-02,WFL,Auto-assign tasks based on rules
+R0281,INT-05,INT,HRIS sync with Workday for user records
+R0282,MOB-02,MOB,Photo capture with annotations
+R0283,WFL-02,WFL,Auto-assign tasks based on rules
+R0284,WFL-01,WFL,Configurable approval workflows
+R0285,INT-04,INT,ServiceNow ticketing integration
+R0286,RPT-03,RPT,Export reports to Excel with filters kept
+R0287,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0288,WFL-01,WFL,Configurable approval workflows
+R0289,MOB-02,MOB,Photo capture with annotations
+R0290,RPT-01,RPT,Scheduled email reports
+R0291,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0292,WFL-01,WFL,Configurable approval workflows
+R0293,RPT-06,RPT,Data warehouse export to Snowflake / BigQuery
+R0294,INT-03,INT,Native Salesforce integration
+R0295,INT-05,INT,HRIS sync with Workday for user records
+R0296,WFL-04,WFL,Recurring task templates
+R0297,MOB-04,MOB,Multi-language support in the mobile app
+R0298,WFL-05,WFL,Bulk actions on queue items
+R0299,RPT-02,RPT,Custom dashboard builder
+R0300,RPT-03,RPT,Export reports to Excel with filters kept

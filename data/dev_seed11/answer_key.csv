@@ -1,0 +1,301 @@
+raw_id,theme_id,product_line_code,theme_name
+R0001,INT-04,INT,ServiceNow ticketing integration
+R0002,INT-03,INT,Native Salesforce integration
+R0003,RPT-04,RPT,Benchmarking against industry peers
+R0004,ADM-04,ADM,Audit log of admin changes
+R0005,INT-04,INT,ServiceNow ticketing integration
+R0006,INT-02,INT,Webhooks for real-time events
+R0007,INT-05,INT,HRIS sync with Workday for user records
+R0008,MOB-06,MOB,Approve requests from the mobile app
+R0009,RPT-03,RPT,Export reports to Excel with filters kept
+R0010,WFL-04,WFL,Recurring task templates
+R0011,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0012,INT-01,INT,Public REST API with higher rate limits
+R0013,MOB-06,MOB,Approve requests from the mobile app
+R0014,INT-02,INT,Webhooks for real-time events
+R0015,MOB-01,MOB,Offline mode in the mobile app
+R0016,RPT-03,RPT,Export reports to Excel with filters kept
+R0017,RPT-03,RPT,Export reports to Excel with filters kept
+R0018,INT-03,INT,Native Salesforce integration
+R0019,WFL-02,WFL,Auto-assign tasks based on rules
+R0020,INT-04,INT,ServiceNow ticketing integration
+R0021,MOB-01,MOB,Offline mode in the mobile app
+R0022,INT-05,INT,HRIS sync with Workday for user records
+R0023,ADM-05,ADM,Regional / group-level admin delegation
+R0024,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0025,MOB-01,MOB,Offline mode in the mobile app
+R0026,INT-02,INT,Webhooks for real-time events
+R0027,INT-02,INT,Webhooks for real-time events
+R0028,WFL-04,WFL,Recurring task templates
+R0029,MOB-06,MOB,Approve requests from the mobile app
+R0030,WFL-01,WFL,Configurable approval workflows
+R0031,WFL-03,WFL,SLA escalation alerts
+R0032,WFL-04,WFL,Recurring task templates
+R0033,MOB-06,MOB,Approve requests from the mobile app
+R0034,WFL-02,WFL,Auto-assign tasks based on rules
+R0035,INT-05,INT,HRIS sync with Workday for user records
+R0036,ADM-05,ADM,Regional / group-level admin delegation
+R0037,ADM-01,ADM,Custom roles with granular permissions
+R0038,WFL-05,WFL,Bulk actions on queue items
+R0039,RPT-03,RPT,Export reports to Excel with filters kept
+R0040,INT-02,INT,Webhooks for real-time events
+R0041,INT-04,INT,ServiceNow ticketing integration
+R0042,WFL-05,WFL,Bulk actions on queue items
+R0043,MOB-04,MOB,Multi-language support in the mobile app
+R0044,MOB-01,MOB,Offline mode in the mobile app
+R0045,INT-04,INT,ServiceNow ticketing integration
+R0046,INT-02,INT,Webhooks for real-time events
+R0047,INT-04,INT,ServiceNow ticketing integration
+R0048,INT-04,INT,ServiceNow ticketing integration
+R0049,WFL-02,WFL,Auto-assign tasks based on rules
+R0050,INT-02,INT,Webhooks for real-time events
+R0051,WFL-04,WFL,Recurring task templates
+R0052,MOB-01,MOB,Offline mode in the mobile app
+R0053,MOB-04,MOB,Multi-language support in the mobile app
+R0054,INT-02,INT,Webhooks for real-time events
+R0055,MOB-01,MOB,Offline mode in the mobile app
+R0056,INT-05,INT,HRIS sync with Workday for user records
+R0057,ADM-05,ADM,Regional / group-level admin delegation
+R0058,INT-04,INT,ServiceNow ticketing integration
+R0059,INT-04,INT,ServiceNow ticketing integration
+R0060,MOB-04,MOB,Multi-language support in the mobile app
+R0061,INT-05,INT,HRIS sync with Workday for user records
+R0062,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0063,INT-04,INT,ServiceNow ticketing integration
+R0064,INT-06,INT,API key management per environment
+R0065,INT-02,INT,Webhooks for real-time events
+R0066,WFL-02,WFL,Auto-assign tasks based on rules
+R0067,RPT-03,RPT,Export reports to Excel with filters kept
+R0068,RPT-02,RPT,Custom dashboard builder
+R0069,MOB-02,MOB,Photo capture with annotations
+R0070,ADM-01,ADM,Custom roles with granular permissions
+R0071,INT-04,INT,ServiceNow ticketing integration
+R0072,WFL-04,WFL,Recurring task templates
+R0073,MOB-01,MOB,Offline mode in the mobile app
+R0074,WFL-04,WFL,Recurring task templates
+R0075,INT-04,INT,ServiceNow ticketing integration
+R0076,WFL-05,WFL,Bulk actions on queue items
+R0077,INT-04,INT,ServiceNow ticketing integration
+R0078,ADM-02,ADM,SSO login with Okta / Azure AD
+R0079,WFL-02,WFL,Auto-assign tasks based on rules
+R0080,WFL-05,WFL,Bulk actions on queue items
+R0081,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0082,INT-04,INT,ServiceNow ticketing integration
+R0083,INT-01,INT,Public REST API with higher rate limits
+R0084,INT-02,INT,Webhooks for real-time events
+R0085,INT-02,INT,Webhooks for real-time events
+R0086,WFL-03,WFL,SLA escalation alerts
+R0087,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0088,MOB-01,MOB,Offline mode in the mobile app
+R0089,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0090,INT-02,INT,Webhooks for real-time events
+R0091,INT-06,INT,API key management per environment
+R0092,MOB-04,MOB,Multi-language support in the mobile app
+R0093,INT-02,INT,Webhooks for real-time events
+R0094,INT-05,INT,HRIS sync with Workday for user records
+R0095,MOB-06,MOB,Approve requests from the mobile app
+R0096,INT-05,INT,HRIS sync with Workday for user records
+R0097,RPT-02,RPT,Custom dashboard builder
+R0098,INT-04,INT,ServiceNow ticketing integration
+R0099,INT-02,INT,Webhooks for real-time events
+R0100,ADM-02,ADM,SSO login with Okta / Azure AD
+R0101,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0102,INT-02,INT,Webhooks for real-time events
+R0103,MOB-06,MOB,Approve requests from the mobile app
+R0104,INT-06,INT,API key management per environment
+R0105,MOB-01,MOB,Offline mode in the mobile app
+R0106,INT-05,INT,HRIS sync with Workday for user records
+R0107,INT-04,INT,ServiceNow ticketing integration
+R0108,INT-06,INT,API key management per environment
+R0109,MOB-06,MOB,Approve requests from the mobile app
+R0110,INT-02,INT,Webhooks for real-time events
+R0111,WFL-01,WFL,Configurable approval workflows
+R0112,MOB-04,MOB,Multi-language support in the mobile app
+R0113,RPT-02,RPT,Custom dashboard builder
+R0114,WFL-05,WFL,Bulk actions on queue items
+R0115,WFL-03,WFL,SLA escalation alerts
+R0116,MOB-01,MOB,Offline mode in the mobile app
+R0117,INT-05,INT,HRIS sync with Workday for user records
+R0118,WFL-04,WFL,Recurring task templates
+R0119,INT-04,INT,ServiceNow ticketing integration
+R0120,INT-06,INT,API key management per environment
+R0121,INT-02,INT,Webhooks for real-time events
+R0122,WFL-02,WFL,Auto-assign tasks based on rules
+R0123,INT-06,INT,API key management per environment
+R0124,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0125,INT-05,INT,HRIS sync with Workday for user records
+R0126,MOB-01,MOB,Offline mode in the mobile app
+R0127,INT-06,INT,API key management per environment
+R0128,MOB-04,MOB,Multi-language support in the mobile app
+R0129,WFL-05,WFL,Bulk actions on queue items
+R0130,WFL-02,WFL,Auto-assign tasks based on rules
+R0131,MOB-06,MOB,Approve requests from the mobile app
+R0132,MOB-06,MOB,Approve requests from the mobile app
+R0133,RPT-04,RPT,Benchmarking against industry peers
+R0134,WFL-04,WFL,Recurring task templates
+R0135,WFL-02,WFL,Auto-assign tasks based on rules
+R0136,INT-06,INT,API key management per environment
+R0137,ADM-05,ADM,Regional / group-level admin delegation
+R0138,MOB-06,MOB,Approve requests from the mobile app
+R0139,MOB-05,MOB,Accessibility: larger fonts and dark mode
+R0140,MOB-06,MOB,Approve requests from the mobile app
+R0141,WFL-04,WFL,Recurring task templates
+R0142,RPT-03,RPT,Export reports to Excel with filters kept
+R0143,INT-05,INT,HRIS sync with Workday for user records
+R0144,MOB-06,MOB,Approve requests from the mobile app
+R0145,INT-05,INT,HRIS sync with Workday for user records
+R0146,MOB-06,MOB,Approve requests from the mobile app
+R0147,INT-05,INT,HRIS sync with Workday for user records
+R0148,INT-04,INT,ServiceNow ticketing integration
+R0149,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0150,RPT-04,RPT,Benchmarking against industry peers
+R0151,MOB-02,MOB,Photo capture with annotations
+R0152,INT-04,INT,ServiceNow ticketing integration
+R0153,INT-02,INT,Webhooks for real-time events
+R0154,INT-05,INT,HRIS sync with Workday for user records
+R0155,INT-06,INT,API key management per environment
+R0156,INT-05,INT,HRIS sync with Workday for user records
+R0157,WFL-04,WFL,Recurring task templates
+R0158,INT-03,INT,Native Salesforce integration
+R0159,WFL-02,WFL,Auto-assign tasks based on rules
+R0160,WFL-04,WFL,Recurring task templates
+R0161,MOB-01,MOB,Offline mode in the mobile app
+R0162,WFL-05,WFL,Bulk actions on queue items
+R0163,INT-06,INT,API key management per environment
+R0164,MOB-06,MOB,Approve requests from the mobile app
+R0165,INT-05,INT,HRIS sync with Workday for user records
+R0166,INT-02,INT,Webhooks for real-time events
+R0167,INT-05,INT,HRIS sync with Workday for user records
+R0168,WFL-02,WFL,Auto-assign tasks based on rules
+R0169,MOB-04,MOB,Multi-language support in the mobile app
+R0170,INT-02,INT,Webhooks for real-time events
+R0171,MOB-01,MOB,Offline mode in the mobile app
+R0172,INT-02,INT,Webhooks for real-time events
+R0173,WFL-02,WFL,Auto-assign tasks based on rules
+R0174,WFL-02,WFL,Auto-assign tasks based on rules
+R0175,ADM-02,ADM,SSO login with Okta / Azure AD
+R0176,MOB-06,MOB,Approve requests from the mobile app
+R0177,INT-02,INT,Webhooks for real-time events
+R0178,MOB-01,MOB,Offline mode in the mobile app
+R0179,INT-02,INT,Webhooks for real-time events
+R0180,ADM-05,ADM,Regional / group-level admin delegation
+R0181,INT-02,INT,Webhooks for real-time events
+R0182,WFL-02,WFL,Auto-assign tasks based on rules
+R0183,WFL-01,WFL,Configurable approval workflows
+R0184,INT-06,INT,API key management per environment
+R0185,INT-02,INT,Webhooks for real-time events
+R0186,ADM-05,ADM,Regional / group-level admin delegation
+R0187,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0188,ADM-06,ADM,Automatic user deprovisioning via SCIM
+R0189,ADM-01,ADM,Custom roles with granular permissions
+R0190,INT-04,INT,ServiceNow ticketing integration
+R0191,WFL-05,WFL,Bulk actions on queue items
+R0192,WFL-04,WFL,Recurring task templates
+R0193,INT-04,INT,ServiceNow ticketing integration
+R0194,ADM-04,ADM,Audit log of admin changes
+R0195,INT-04,INT,ServiceNow ticketing integration
+R0196,INT-02,INT,Webhooks for real-time events
+R0197,RPT-05,RPT,Trend and year-over-year comparison
+R0198,MOB-06,MOB,Approve requests from the mobile app
+R0199,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0200,INT-04,INT,ServiceNow ticketing integration
+R0201,MOB-06,MOB,Approve requests from the mobile app
+R0202,INT-04,INT,ServiceNow ticketing integration
+R0203,INT-05,INT,HRIS sync with Workday for user records
+R0204,RPT-02,RPT,Custom dashboard builder
+R0205,RPT-02,RPT,Custom dashboard builder
+R0206,INT-02,INT,Webhooks for real-time events
+R0207,ADM-05,ADM,Regional / group-level admin delegation
+R0208,INT-04,INT,ServiceNow ticketing integration
+R0209,MOB-06,MOB,Approve requests from the mobile app
+R0210,ADM-05,ADM,Regional / group-level admin delegation
+R0211,INT-02,INT,Webhooks for real-time events
+R0212,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0213,MOB-06,MOB,Approve requests from the mobile app
+R0214,RPT-02,RPT,Custom dashboard builder
+R0215,INT-05,INT,HRIS sync with Workday for user records
+R0216,INT-05,INT,HRIS sync with Workday for user records
+R0217,MOB-01,MOB,Offline mode in the mobile app
+R0218,WFL-02,WFL,Auto-assign tasks based on rules
+R0219,MOB-01,MOB,Offline mode in the mobile app
+R0220,INT-01,INT,Public REST API with higher rate limits
+R0221,ADM-02,ADM,SSO login with Okta / Azure AD
+R0222,INT-02,INT,Webhooks for real-time events
+R0223,INT-04,INT,ServiceNow ticketing integration
+R0224,INT-02,INT,Webhooks for real-time events
+R0225,INT-02,INT,Webhooks for real-time events
+R0226,INT-02,INT,Webhooks for real-time events
+R0227,RPT-04,RPT,Benchmarking against industry peers
+R0228,INT-02,INT,Webhooks for real-time events
+R0229,INT-05,INT,HRIS sync with Workday for user records
+R0230,INT-04,INT,ServiceNow ticketing integration
+R0231,MOB-02,MOB,Photo capture with annotations
+R0232,MOB-03,MOB,Customisable push notifications
+R0233,WFL-05,WFL,Bulk actions on queue items
+R0234,ADM-02,ADM,SSO login with Okta / Azure AD
+R0235,WFL-04,WFL,Recurring task templates
+R0236,INT-02,INT,Webhooks for real-time events
+R0237,INT-01,INT,Public REST API with higher rate limits
+R0238,INT-05,INT,HRIS sync with Workday for user records
+R0239,INT-04,INT,ServiceNow ticketing integration
+R0240,INT-02,INT,Webhooks for real-time events
+R0241,INT-06,INT,API key management per environment
+R0242,MOB-01,MOB,Offline mode in the mobile app
+R0243,ADM-01,ADM,Custom roles with granular permissions
+R0244,INT-02,INT,Webhooks for real-time events
+R0245,WFL-05,WFL,Bulk actions on queue items
+R0246,INT-02,INT,Webhooks for real-time events
+R0247,MOB-01,MOB,Offline mode in the mobile app
+R0248,WFL-02,WFL,Auto-assign tasks based on rules
+R0249,RPT-04,RPT,Benchmarking against industry peers
+R0250,INT-06,INT,API key management per environment
+R0251,INT-05,INT,HRIS sync with Workday for user records
+R0252,RPT-05,RPT,Trend and year-over-year comparison
+R0253,ADM-01,ADM,Custom roles with granular permissions
+R0254,MOB-01,MOB,Offline mode in the mobile app
+R0255,ADM-03,ADM,Bulk user import and deactivation via CSV
+R0256,WFL-04,WFL,Recurring task templates
+R0257,INT-05,INT,HRIS sync with Workday for user records
+R0258,WFL-06,WFL,Notifications to Slack / Microsoft Teams
+R0259,WFL-04,WFL,Recurring task templates
+R0260,RPT-04,RPT,Benchmarking against industry peers
+R0261,INT-06,INT,API key management per environment
+R0262,WFL-02,WFL,Auto-assign tasks based on rules
+R0263,MOB-01,MOB,Offline mode in the mobile app
+R0264,WFL-03,WFL,SLA escalation alerts
+R0265,INT-04,INT,ServiceNow ticketing integration
+R0266,INT-04,INT,ServiceNow ticketing integration
+R0267,INT-04,INT,ServiceNow ticketing integration
+R0268,INT-04,INT,ServiceNow ticketing integration
+R0269,WFL-04,WFL,Recurring task templates
+R0270,INT-02,INT,Webhooks for real-time events
+R0271,INT-04,INT,ServiceNow ticketing integration
+R0272,MOB-06,MOB,Approve requests from the mobile app
+R0273,INT-02,INT,Webhooks for real-time events
+R0274,INT-05,INT,HRIS sync with Workday for user records
+R0275,INT-02,INT,Webhooks for real-time events
+R0276,WFL-05,WFL,Bulk actions on queue items
+R0277,MOB-01,MOB,Offline mode in the mobile app
+R0278,WFL-02,WFL,Auto-assign tasks based on rules
+R0279,ADM-05,ADM,Regional / group-level admin delegation
+R0280,WFL-04,WFL,Recurring task templates
+R0281,INT-02,INT,Webhooks for real-time events
+R0282,INT-04,INT,ServiceNow ticketing integration
+R0283,INT-01,INT,Public REST API with higher rate limits
+R0284,ADM-02,ADM,SSO login with Okta / Azure AD
+R0285,WFL-02,WFL,Auto-assign tasks based on rules
+R0286,INT-04,INT,ServiceNow ticketing integration
+R0287,INT-04,INT,ServiceNow ticketing integration
+R0288,RPT-04,RPT,Benchmarking against industry peers
+R0289,WFL-02,WFL,Auto-assign tasks based on rules
+R0290,INT-01,INT,Public REST API with higher rate limits
+R0291,INT-02,INT,Webhooks for real-time events
+R0292,INT-05,INT,HRIS sync with Workday for user records
+R0293,INT-02,INT,Webhooks for real-time events
+R0294,INT-05,INT,HRIS sync with Workday for user records
+R0295,MOB-06,MOB,Approve requests from the mobile app
+R0296,ADM-02,ADM,SSO login with Okta / Azure AD
+R0297,INT-04,INT,ServiceNow ticketing integration
+R0298,MOB-02,MOB,Photo capture with annotations
+R0299,RPT-03,RPT,Export reports to Excel with filters kept
+R0300,INT-05,INT,HRIS sync with Workday for user records

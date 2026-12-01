@@ -1,0 +1,41 @@
+company_id,company,segment,region,arr_band,csm
+C001,Northwind Logistics,Mid-Market,APAC,$100k-250k,Rachel Torres
+C002,Bluepeak Foods,Enterprise,North America,$1M+,Ben Adeyemi
+C003,Cobalt Freight,Mid-Market,North America,$250k-500k,Sofia Lindqvist
+C004,Harborline Utilities,Mid-Market,North America,$250k-500k,Arjun Mehta
+C005,Meridian Health Services,Mid-Market,EMEA,$100k-250k,Hannah Brooks
+C006,Stonebridge Construction,Mid-Market,North America,$250k-500k,Tom Whitaker
+C007,Brightwater Retail,Enterprise,North America,$1M+,Rachel Torres
+C008,Ironleaf Manufacturing,Mid-Market,North America,$100k-250k,Ben Adeyemi
+C009,Silverline Transit,Mid-Market,North America,$100k-250k,Sofia Lindqvist
+C010,Redwood Field Services,SMB,APAC,$50k-100k,Arjun Mehta
+C011,Clearpath Distribution,SMB,North America,$50k-100k,Hannah Brooks
+C012,Oakmont Property Group,Mid-Market,North America,$100k-250k,Tom Whitaker
+C013,Summit Energy Co,SMB,APAC,<$50k,Rachel Torres
+C014,Tidewater Marine,Enterprise,North America,$1M+,Ben Adeyemi
+C015,Granite State Waste,Mid-Market,North America,$100k-250k,Sofia Lindqvist
+C016,Evergreen Grocers,Enterprise,APAC,$500k-1M,Arjun Mehta
+C017,Falcon Courier,SMB,EMEA,$50k-100k,Hannah Brooks
+C018,Keystone Facilities,SMB,North America,$50k-100k,Tom Whitaker
+C019,Lakeshore Beverages,SMB,North America,<$50k,Rachel Torres
+C020,Pinecrest Home Care,Enterprise,North America,$500k-1M,Ben Adeyemi
+C021,Riverbend Agriculture,SMB,North America,$50k-100k,Sofia Lindqvist
+C022,Copperhill Mining,Mid-Market,North America,$100k-250k,Arjun Mehta
+C023,Westgate Telecom,Enterprise,North America,$1M+,Hannah Brooks
+C024,Aurora Pharma Supply,Enterprise,North America,$1M+,Tom Whitaker
+C025,Beacon Security Services,Enterprise,EMEA,$500k-1M,Rachel Torres
+C026,Crestview Hotels,Mid-Market,North America,$250k-500k,Ben Adeyemi
+C027,Driftwood Rentals,Enterprise,APAC,$500k-1M,Sofia Lindqvist
+C028,Elmstreet Bakeries,Enterprise,EMEA,$1M+,Arjun Mehta
+C029,Foxglove Landscaping,Mid-Market,North America,$250k-500k,Hannah Brooks
+C030,Goldfield Equipment,Mid-Market,North America,$100k-250k,Tom Whitaker
+C031,Hillside School District,Mid-Market,North America,$250k-500k,Rachel Torres
+C032,Juniper Water Authority,SMB,North America,$50k-100k,Ben Adeyemi
+C033,Kingsway Removals,SMB,North America,$50k-100k,Sofia Lindqvist
+C034,Lumen Electrical,Mid-Market,North America,$100k-250k,Arjun Mehta
+C035,Maple Leaf Haulage,Mid-Market,North America,$250k-500k,Hannah Brooks
+C036,Nimbus Cleaning Co,SMB,EMEA,$50k-100k,Tom Whitaker
+C037,Orchard Valley Dairy,SMB,APAC,<$50k,Rachel Torres
+C038,Prairie Rail,SMB,APAC,<$50k,Ben Adeyemi
+C039,Quarry Road Aggregates,SMB,EMEA,$50k-100k,Sofia Lindqvist
+C040,Rosewood Senior Living,SMB,APAC,$50k-100k,Arjun Mehta

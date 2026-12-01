@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 .DS_Store
 ~$*.xlsx
+
+# real feedback samples stay local
+eval/real_sample/*.csv
+!eval/real_sample/template.csv

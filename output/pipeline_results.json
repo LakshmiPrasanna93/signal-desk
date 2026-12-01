@@ -4804,6 +4804,7 @@
  "groups": [
   {
    "title": "Scheduled email reports",
+   "key": "Scheduled email reports",
    "raw_ids": [
     "R0164",
     "R0249",
@@ -4902,8 +4903,8 @@
    ],
    "sources": "Product Intake Form 18 \u00b7 Call Recording 12 \u00b7 NPS 9",
    "anecdotes": [
-    "\u201cOur execs will never log in, they want it in their inbox.\u201d \u2014 Grace Ito, Kingsway Removals",
     "\u201cEvery Monday I log in, export the same report and email it to five people.\u201d \u2014 Jamie Nguyen, Tidewater Marine",
+    "\u201cOur execs will never log in, they want it in their inbox.\u201d \u2014 Grace Ito, Kingsway Removals",
     "\u201cI just want to set it once and forget about it.\u201d \u2014 Grace Ito, Kingsway Removals"
    ],
    "first_seen": "2026-06-10",
@@ -4915,7 +4916,8 @@
     "code": "RPT",
     "confidence": 1.0,
     "why": "Matched: report, reports, export",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "RPT-596",
@@ -4927,6 +4929,7 @@
   },
   {
    "title": "Post alerts into a Teams channel",
+   "key": "Post alerts into a Teams channel",
    "raw_ids": [
     "R0099",
     "R0050",
@@ -5008,8 +5011,8 @@
    "sources": "Product Intake Form 13 \u00b7 Call Recording 10 \u00b7 NPS 10",
    "anecdotes": [
     "\u201cWe want critical alerts in a Slack channel the whole team watches.\u201d \u2014 Avery Sato, Crestview Hotels",
-    "\u201cEmail alerts get buried, chat is where we actually respond.\u201d \u2014 Carlos Silva, Rosewood Senior Living",
-    "\u201cNobody reads the email notifications, everyone is in Teams all day.\u201d \u2014 Noor Sato, Lakeshore Beverages"
+    "\u201cNobody reads the email notifications, everyone is in Teams all day.\u201d \u2014 Noor Sato, Lakeshore Beverages",
+    "\u201cEmail alerts get buried, chat is where we actually respond.\u201d \u2014 Carlos Silva, Rosewood Senior Living"
    ],
    "first_seen": "2026-06-05",
    "last_seen": "2026-11-30",
@@ -5020,7 +5023,8 @@
     "code": "WFL",
     "confidence": 0.78,
     "why": "Matched: notifications, alerts, slack, teams",
-    "runner_up": "INT"
+    "runner_up": "INT",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "WFL-912",
@@ -5032,6 +5036,7 @@
   },
   {
    "title": "Custom dashboard builder",
+   "key": "Custom dashboard builder",
    "raw_ids": [
     "R0143",
     "R0042",
@@ -5096,7 +5101,8 @@
     "code": "RPT",
     "confidence": 0.9,
     "why": "Matched: dashboard, dashboards, excel, widgets",
-    "runner_up": "ADM"
+    "runner_up": "ADM",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "RPT-612",
@@ -5108,6 +5114,7 @@
   },
   {
    "title": "Peer benchmark report",
+   "key": "Peer benchmark report",
    "raw_ids": [
     "R0229",
     "R0216",
@@ -5159,9 +5166,9 @@
    ],
    "sources": "Call Recording 10 \u00b7 Product Intake Form 6 \u00b7 NPS 2",
    "anecdotes": [
+    "\u201cWithout a benchmark I can't tell if we're improving or the whole industry is.\u201d \u2014 Olu Sato, Quarry Road Aggregates",
     "\u201cWe'd use anonymised peer data to set targets.\u201d \u2014 Avery Sato, Crestview Hotels",
-    "\u201cMy CFO keeps asking whether our numbers are good or bad compared to others.\u201d \u2014 Pat Sato, Clearpath Distribution",
-    "\u201cWithout a benchmark I can't tell if we're improving or the whole industry is.\u201d \u2014 Olu Sato, Quarry Road Aggregates"
+    "\u201cMy CFO keeps asking whether our numbers are good or bad compared to others.\u201d \u2014 Pat Sato, Clearpath Distribution"
    ],
    "first_seen": "2026-06-03",
    "last_seen": "2026-11-27",
@@ -5172,7 +5179,8 @@
     "code": "RPT",
     "confidence": 1.0,
     "why": "Matched: report, benchmark, benchmarking, peer, peers, numbers",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "RPT-660",
@@ -5184,6 +5192,7 @@
   },
   {
    "title": "Attach and mark up photos from the phone",
+   "key": "Attach and mark up photos from the phone",
    "raw_ids": [
     "R0277",
     "R0023",
@@ -5229,8 +5238,8 @@
    ],
    "sources": "NPS 5 \u00b7 Call Recording 5 \u00b7 Product Intake Form 4",
    "anecdotes": [
-    "\u201cWe need to circle the damage on the photo before submitting.\u201d \u2014 Olu Wright, Granite State Waste",
     "\u201cThey take photos on their own phone and email them, it's a mess.\u201d \u2014 Mei Wright, Ironleaf Manufacturing",
+    "\u201cWe need to circle the damage on the photo before submitting.\u201d \u2014 Olu Wright, Granite State Waste",
     "\u201cPaper forms still get scanned at the office later.\u201d \u2014 Riley Silva, Rosewood Senior Living"
    ],
    "first_seen": "2026-06-27",
@@ -5242,7 +5251,8 @@
     "code": "MOB",
     "confidence": 1.0,
     "why": "Matched: mobile, app, phone, photo, photos, scanning",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "MOB-570",
@@ -5253,7 +5263,8 @@
    }
   },
   {
-   "title": "Auto-assign tasks based on rules",
+   "title": "Assignment rules by region or category",
+   "key": "Auto-assign tasks based on rules",
    "raw_ids": [
     "R0283",
     "R0117",
@@ -5297,9 +5308,9 @@
    ],
    "sources": "Call Recording 5 \u00b7 Product Intake Form 4 \u00b7 NPS 4",
    "anecdotes": [
+    "\u201cIf it's from the north region it should just go to the north team.\u201d \u2014 Avery Larsen, Stonebridge Construction",
     "\u201cThings sit unassigned overnight because nobody triaged them.\u201d \u2014 Mei Murphy, Maple Leaf Haulage",
-    "\u201cA coordinator spends her whole morning assigning items.\u201d \u2014 Olu Sato, Foxglove Landscaping",
-    "\u201cIf it's from the north region it should just go to the north team.\u201d \u2014 Avery Larsen, Stonebridge Construction"
+    "\u201cA coordinator spends her whole morning assigning items.\u201d \u2014 Olu Sato, Foxglove Landscaping"
    ],
    "first_seen": "2026-06-07",
    "last_seen": "2026-10-18",
@@ -5310,7 +5321,8 @@
     "code": "WFL",
     "confidence": 1.0,
     "why": "Matched: auto-assign, route, assignment, triaged",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "WFL-374",
@@ -5322,6 +5334,7 @@
   },
   {
    "title": "Public REST API with higher rate limits",
+   "key": "Public REST API with higher rate limits",
    "raw_ids": [
     "R0022",
     "R0141",
@@ -5368,8 +5381,8 @@
    "sources": "Product Intake Form 6 \u00b7 NPS 6 \u00b7 Call Recording 4",
    "anecdotes": [
     "\u201cHalf the objects we need aren't in the API at all.\u201d \u2014 Olu Wright, Granite State Waste",
-    "\u201cOur developers gave up and went back to CSV.\u201d \u2014 Kim O'Brien, Beacon Security Services",
-    "\u201cWe hit the rate limit within ten minutes of our nightly sync.\u201d \u2014 Ingrid O'Brien, Summit Energy Co"
+    "\u201cWe hit the rate limit within ten minutes of our nightly sync.\u201d \u2014 Ingrid O'Brien, Summit Energy Co",
+    "\u201cOur developers gave up and went back to CSV.\u201d \u2014 Kim O'Brien, Beacon Security Services"
    ],
    "first_seen": "2026-06-24",
    "last_seen": "2026-11-03",
@@ -5380,7 +5393,8 @@
     "code": "INT",
     "confidence": 0.93,
     "why": "Matched: api, rate limit, rate limits, sync, developers",
-    "runner_up": "RPT"
+    "runner_up": "RPT",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "INT-519",
@@ -5392,6 +5406,7 @@
   },
   {
    "title": "Raw data export for our BI team",
+   "key": "Raw data export for our BI team",
    "raw_ids": [
     "R0087",
     "R0001",
@@ -5430,9 +5445,9 @@
    ],
    "sources": "Product Intake Form 6 \u00b7 NPS 3 \u00b7 Call Recording 3",
    "anecdotes": [
+    "\u201cOur BI team wants all the data in Snowflake next to everything else.\u201d \u2014 Viktor Silva, Lumen Electrical",
     "\u201cWe pay for Power BI and can't get your data into it cleanly.\u201d \u2014 Noor Sato, Lakeshore Beverages",
-    "\u201cScraping exports every night is fragile and breaks all the time.\u201d \u2014 Drew Kowalski, Maple Leaf Haulage",
-    "\u201cOur BI team wants all the data in Snowflake next to everything else.\u201d \u2014 Viktor Silva, Lumen Electrical"
+    "\u201cScraping exports every night is fragile and breaks all the time.\u201d \u2014 Drew Kowalski, Maple Leaf Haulage"
    ],
    "first_seen": "2026-06-20",
    "last_seen": "2026-11-28",
@@ -5443,7 +5458,8 @@
     "code": "RPT",
     "confidence": 1.0,
     "why": "Matched: export, bi, snowflake, bigquery, power bi, warehouse",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "RPT-242",
@@ -5455,6 +5471,7 @@
   },
   {
    "title": "Localised mobile app",
+   "key": "Localised mobile app",
    "raw_ids": [
     "R0144",
     "R0012",
@@ -5504,7 +5521,8 @@
     "code": "MOB",
     "confidence": 1.0,
     "why": "Matched: mobile, app, offline, spanish, french, localised",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "MOB-727",
@@ -5516,6 +5534,7 @@
   },
   {
    "title": "Create tickets in our ITSM tool automatically",
+   "key": "Create tickets in our ITSM tool automatically",
    "raw_ids": [
     "R0201",
     "R0278",
@@ -5563,7 +5582,8 @@
     "code": "INT",
     "confidence": 1.0,
     "why": "Matched: integration, sync, servicenow, itsm, tickets",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -5575,6 +5595,7 @@
   },
   {
    "title": "Audit log of admin changes",
+   "key": "Audit log of admin changes",
    "raw_ids": [
     "R0193",
     "R0036",
@@ -5619,7 +5640,8 @@
     "code": "ADM",
     "confidence": 1.0,
     "why": "Matched: permission, admin, audit, who changed",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "ADM-650",
@@ -5631,6 +5653,7 @@
   },
   {
    "title": "Bulk actions on queue items",
+   "key": "Bulk actions on queue items",
    "raw_ids": [
     "R0145",
     "R0298",
@@ -5662,8 +5685,8 @@
    ],
    "sources": "Product Intake Form 4 \u00b7 Call Recording 3 \u00b7 NPS 2",
    "anecdotes": [
-    "\u201cAfter a reorg we had to reassign everything individually.\u201d \u2014 Pat Wright, Riverbend Agriculture",
     "\u201cClosing 200 items one at a time is absurd.\u201d \u2014 Lee Garcia, Oakmont Property Group",
+    "\u201cAfter a reorg we had to reassign everything individually.\u201d \u2014 Pat Wright, Riverbend Agriculture",
     "\u201cPlease just give us select-all and an action menu.\u201d \u2014 Drew Kowalski, Maple Leaf Haulage"
    ],
    "first_seen": "2026-06-28",
@@ -5675,7 +5698,8 @@
     "code": "WFL",
     "confidence": 1.0,
     "why": "Matched: bulk, reassign, mass",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "WFL-652",
@@ -5687,6 +5711,7 @@
   },
   {
    "title": "HRIS sync with Workday for user records",
+   "key": "HRIS sync with Workday for user records",
    "raw_ids": [
     "R0295",
     "R0028",
@@ -5719,8 +5744,8 @@
    ],
    "sources": "NPS 4 \u00b7 Product Intake Form 3 \u00b7 Call Recording 2",
    "anecdotes": [
-    "\u201cHR is the source of truth, we shouldn't maintain users twice.\u201d \u2014 Dana Larsen, Elmstreet Bakeries",
-    "\u201cJob titles and managers here are always out of date versus Workday.\u201d \u2014 Mei Murphy, Maple Leaf Haulage"
+    "\u201cJob titles and managers here are always out of date versus Workday.\u201d \u2014 Mei Murphy, Maple Leaf Haulage",
+    "\u201cHR is the source of truth, we shouldn't maintain users twice.\u201d \u2014 Dana Larsen, Elmstreet Bakeries"
    ],
    "first_seen": "2026-07-02",
    "last_seen": "2026-11-27",
@@ -5731,7 +5756,8 @@
     "code": "INT",
     "confidence": 0.85,
     "why": "Matched: sync, workday, hris, hr system",
-    "runner_up": "ADM"
+    "runner_up": "ADM",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "INT-857",
@@ -5743,6 +5769,7 @@
   },
   {
    "title": "Rotate and scope API keys",
+   "key": "Rotate and scope API keys",
    "raw_ids": [
     "R0125",
     "R0274",
@@ -5775,9 +5802,9 @@
    ],
    "sources": "Product Intake Form 3 \u00b7 Call Recording 3 \u00b7 NPS 3",
    "anecdotes": [
-    "\u201cOur developers need a sandbox key they can't break production with.\u201d \u2014 Robin Romero, Foxglove Landscaping",
+    "\u201cWe can't rotate the key without breaking everything at once.\u201d \u2014 Pat Smith, Meridian Health Services",
     "\u201cWe have one API key shared by every integration, which is a security problem.\u201d \u2014 Carlos Ito, Cobalt Freight",
-    "\u201cWe can't rotate the key without breaking everything at once.\u201d \u2014 Pat Smith, Meridian Health Services"
+    "\u201cOur developers need a sandbox key they can't break production with.\u201d \u2014 Robin Romero, Foxglove Landscaping"
    ],
    "first_seen": "2026-06-09",
    "last_seen": "2026-11-16",
@@ -5788,7 +5815,8 @@
     "code": "INT",
     "confidence": 0.96,
     "why": "Matched: api, integration, api key, api keys, sandbox, developers",
-    "runner_up": "ADM"
+    "runner_up": "ADM",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "INT-330",
@@ -5800,6 +5828,7 @@
   },
   {
    "title": "Webhooks for real-time events",
+   "key": "Webhooks for real-time events",
    "raw_ids": [
     "R0010",
     "R0167",
@@ -5831,8 +5860,8 @@
    ],
    "sources": "Call Recording 4 \u00b7 Product Intake Form 3 \u00b7 NPS 2",
    "anecdotes": [
-    "\u201cWe need to react within seconds, not wait for a batch job.\u201d \u2014 Viktor Garcia, Prairie Rail",
     "\u201cWebhooks would let us kill a whole polling service.\u201d \u2014 Viktor Garcia, Prairie Rail",
+    "\u201cWe need to react within seconds, not wait for a batch job.\u201d \u2014 Viktor Garcia, Prairie Rail",
     "\u201cWe're polling every minute just to know if something changed.\u201d \u2014 Viktor Sato, Falcon Courier"
    ],
    "first_seen": "2026-06-04",
@@ -5844,7 +5873,8 @@
     "code": "INT",
     "confidence": 0.88,
     "why": "Matched: webhook, webhooks, polling, events",
-    "runner_up": "MOB"
+    "runner_up": "MOB",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "INT-520",
@@ -5856,6 +5886,7 @@
   },
   {
    "title": "Recurring task templates",
+   "key": "Recurring task templates",
    "raw_ids": [
     "R0105",
     "R0054",
@@ -5883,8 +5914,8 @@
    ],
    "sources": "Product Intake Form 4 \u00b7 NPS 1 \u00b7 Call Recording 1",
    "anecdotes": [
-    "\u201cOur team forgets the monthly checks because nothing reminds them.\u201d \u2014 Kim Smith, Clearpath Distribution",
-    "\u201cWe create the same weekly inspection task by hand every Friday.\u201d \u2014 Lucia Mensah, Bluepeak Foods"
+    "\u201cWe create the same weekly inspection task by hand every Friday.\u201d \u2014 Lucia Mensah, Bluepeak Foods",
+    "\u201cOur team forgets the monthly checks because nothing reminds them.\u201d \u2014 Kim Smith, Clearpath Distribution"
    ],
    "first_seen": "2026-06-14",
    "last_seen": "2026-10-23",
@@ -5895,7 +5926,8 @@
     "code": "WFL",
     "confidence": 1.0,
     "why": "Matched: recurring, templates",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "WFL-442",
@@ -5907,6 +5939,7 @@
   },
   {
    "title": "Ability to create our own roles instead of fixed admin/user",
+   "key": "Ability to create our own roles instead of fixed admin/user",
    "raw_ids": [
     "R0085",
     "R0240",
@@ -5936,8 +5969,8 @@
    "sources": "Call Recording 3 \u00b7 Product Intake Form 3 \u00b7 NPS 2",
    "anecdotes": [
     "\u201cRight now everyone is either a full admin or a viewer, there's nothing in between.\u201d \u2014 Avery Garcia, Nimbus Cleaning Co",
-    "\u201cI need a role that can edit users in their site but not touch billing.\u201d \u2014 Sam Nguyen, Pinecrest Home Care",
-    "\u201cWe have to give supervisors admin rights just so they can see one report, which our security team hates.\u201d \u2014 Pat Smith, Meridian Health Services"
+    "\u201cWe have to give supervisors admin rights just so they can see one report, which our security team hates.\u201d \u2014 Pat Smith, Meridian Health Services",
+    "\u201cI need a role that can edit users in their site but not touch billing.\u201d \u2014 Sam Nguyen, Pinecrest Home Care"
    ],
    "first_seen": "2026-06-30",
    "last_seen": "2026-11-18",
@@ -5948,7 +5981,8 @@
     "code": "ADM",
     "confidence": 0.85,
     "why": "Matched: user, users, role, roles, permission, permissions",
-    "runner_up": "RPT"
+    "runner_up": "RPT",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "ADM-313",
@@ -5960,6 +5994,7 @@
   },
   {
    "title": "Multi-step approvals before changes go live",
+   "key": "Multi-step approvals before changes go live",
    "raw_ids": [
     "R0292",
     "R0024",
@@ -5998,7 +6033,8 @@
     "code": "WFL",
     "confidence": 1.0,
     "why": "Matched: approval, approvals, approve, sign-offs",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6009,7 +6045,8 @@
    }
   },
   {
-   "title": "Period-over-period comparison in reports",
+   "title": "Trend and year-over-year comparison",
+   "key": "Period-over-period comparison in reports",
    "raw_ids": [
     "R0124",
     "R0083",
@@ -6038,8 +6075,8 @@
    "sources": "Product Intake Form 4 \u00b7 Call Recording 3 \u00b7 NPS 1",
    "anecdotes": [
     "\u201cLeadership wants to see if we're better than last year.\u201d \u2014 Viktor Silva, Lumen Electrical",
-    "\u201cI can only see this month, I have to stitch history together myself.\u201d \u2014 Robin Romero, Foxglove Landscaping",
-    "\u201cA simple trend line would save me hours every quarter.\u201d \u2014 Sam Dubois, Riverbend Agriculture"
+    "\u201cA simple trend line would save me hours every quarter.\u201d \u2014 Sam Dubois, Riverbend Agriculture",
+    "\u201cI can only see this month, I have to stitch history together myself.\u201d \u2014 Robin Romero, Foxglove Landscaping"
    ],
    "first_seen": "2026-06-09",
    "last_seen": "2026-10-27",
@@ -6050,7 +6087,8 @@
     "code": "RPT",
     "confidence": 1.0,
     "why": "Matched: reports, trend, trends, year-over-year, last year",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6062,6 +6100,7 @@
   },
   {
    "title": "Mass update user details from a spreadsheet",
+   "key": "Mass update user details from a spreadsheet",
    "raw_ids": [
     "R0237",
     "R0138",
@@ -6082,8 +6121,8 @@
    ],
    "sources": "Product Intake Form 2 \u00b7 Call Recording 1",
    "anecdotes": [
-    "\u201cGive me a template I can fill in and upload, that's all I need.\u201d \u2014 Noor Dubois, Lumen Electrical",
     "\u201cA template with a schedule would replace a spreadsheet we maintain.\u201d \u2014 Morgan Ito, Silverline Transit",
+    "\u201cGive me a template I can fill in and upload, that's all I need.\u201d \u2014 Noor Dubois, Lumen Electrical",
     "\u201cWe onboarded 400 seasonal staff and had to add every one of them by hand.\u201d \u2014 Grace Ito, Kingsway Removals"
    ],
    "first_seen": "2026-09-26",
@@ -6095,7 +6134,8 @@
     "code": "WFL",
     "confidence": 0.8,
     "why": "Matched: template, templates, checklists, mass",
-    "runner_up": "ADM"
+    "runner_up": "ADM",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6107,6 +6147,7 @@
   },
   {
    "title": "CSV export that respects the filters applied",
+   "key": "CSV export that respects the filters applied",
    "raw_ids": [
     "R0259",
     "R0200",
@@ -6128,9 +6169,9 @@
    ],
    "sources": "Product Intake Form 3 \u00b7 Call Recording 2",
    "anecdotes": [
+    "\u201cWhen I export, all my filters are gone and I get 20,000 rows.\u201d \u2014 Viktor Garcia, Prairie Rail",
     "\u201cThe export columns don't match what's on screen.\u201d \u2014 Carlos Sato, Prairie Rail",
-    "\u201cFinance needs this in Excel and the current export is unusable.\u201d \u2014 Carlos Sato, Prairie Rail",
-    "\u201cWhen I export, all my filters are gone and I get 20,000 rows.\u201d \u2014 Viktor Garcia, Prairie Rail"
+    "\u201cFinance needs this in Excel and the current export is unusable.\u201d \u2014 Carlos Sato, Prairie Rail"
    ],
    "first_seen": "2026-06-01",
    "last_seen": "2026-10-31",
@@ -6141,7 +6182,8 @@
     "code": "RPT",
     "confidence": 1.0,
     "why": "Matched: reports, export, excel, csv",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6153,6 +6195,7 @@
   },
   {
    "title": "Native Salesforce integration",
+   "key": "Native Salesforce integration",
    "raw_ids": [
     "R0212",
     "R0294",
@@ -6173,9 +6216,9 @@
    ],
    "sources": "Product Intake Form 3 \u00b7 NPS 1 \u00b7 Call Recording 1",
    "anecdotes": [
+    "\u201cOur account teams live in Salesforce and never see this data.\u201d \u2014 Lucia Mensah, Bluepeak Foods",
     "\u201cWe built a custom Salesforce sync and it breaks every release.\u201d \u2014 Carlos Ito, Cobalt Freight",
-    "\u201cSales should see this without logging into another tool.\u201d \u2014 Carlos Ito, Cobalt Freight",
-    "\u201cOur account teams live in Salesforce and never see this data.\u201d \u2014 Lucia Mensah, Bluepeak Foods"
+    "\u201cSales should see this without logging into another tool.\u201d \u2014 Carlos Ito, Cobalt Freight"
    ],
    "first_seen": "2026-10-04",
    "last_seen": "2026-11-27",
@@ -6186,7 +6229,8 @@
     "code": "INT",
     "confidence": 0.92,
     "why": "Matched: integration, sync, salesforce, connector",
-    "runner_up": "WFL"
+    "runner_up": "WFL",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "INT-742",
@@ -6197,7 +6241,8 @@
    }
   },
   {
-   "title": "Upload users in bulk instead of one by one",
+   "title": "Bulk user import and deactivation via CSV",
+   "key": "Upload users in bulk instead of one by one",
    "raw_ids": [
     "R0121",
     "R0081",
@@ -6229,7 +6274,8 @@
     "code": "ADM",
     "confidence": 0.62,
     "why": "Matched: user, users, admin, deactivate, deactivation",
-    "runner_up": "WFL"
+    "runner_up": "WFL",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "ADM-487",
@@ -6240,7 +6286,8 @@
    }
   },
   {
-   "title": "Mobile approvals on the go",
+   "title": "One-tap approvals on the phone",
+   "key": "Mobile approvals on the go",
    "raw_ids": [
     "R0135",
     "R0236",
@@ -6270,7 +6317,8 @@
     "code": "MOB",
     "confidence": 0.62,
     "why": "Matched: mobile, phone, on the go, one-tap",
-    "runner_up": "WFL"
+    "runner_up": "WFL",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6282,6 +6330,7 @@
   },
   {
    "title": "Remove access automatically when an employee leaves",
+   "key": "Remove access automatically when an employee leaves",
    "raw_ids": [
     "R0209",
     "R0021",
@@ -6312,7 +6361,8 @@
     "code": "ADM",
     "confidence": 1.0,
     "why": "Matched: user, access, deprovisioning, scim, offboarding, idp",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6324,6 +6374,7 @@
   },
   {
    "title": "Work without signal and sync later",
+   "key": "Work without signal and sync later",
    "raw_ids": [
     "R0006",
     "R0171"
@@ -6352,7 +6403,8 @@
     "code": "MOB",
     "confidence": 0.67,
     "why": "Matched: signal, drivers",
-    "runner_up": "INT"
+    "runner_up": "INT",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6363,7 +6415,8 @@
    }
   },
   {
-   "title": "Quiet hours for mobile notifications",
+   "title": "Control which push notifications users get",
+   "key": "Quiet hours for mobile notifications",
    "raw_ids": [
     "R0064",
     "R0246",
@@ -6383,8 +6436,8 @@
    ],
    "sources": "Product Intake Form 2 \u00b7 NPS 2",
    "anecdotes": [
-    "\u201cNight-shift staff are being woken up by notifications.\u201d \u2014 Viktor Silva, Lumen Electrical",
-    "\u201cUsers get so many pushes they've turned them all off.\u201d \u2014 Noor Dubois, Lumen Electrical"
+    "\u201cUsers get so many pushes they've turned them all off.\u201d \u2014 Noor Dubois, Lumen Electrical",
+    "\u201cNight-shift staff are being woken up by notifications.\u201d \u2014 Viktor Silva, Lumen Electrical"
    ],
    "first_seen": "2026-07-31",
    "last_seen": "2026-11-22",
@@ -6395,7 +6448,8 @@
     "code": "MOB",
     "confidence": 0.75,
     "why": "Matched: mobile, push, notifications, quiet hours",
-    "runner_up": "ADM"
+    "runner_up": "ADM",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "MOB-757",
@@ -6407,6 +6461,7 @@
   },
   {
    "title": "SSO login with Okta / Azure AD",
+   "key": "SSO login with Okta / Azure AD",
    "raw_ids": [
     "R0149",
     "R0078",
@@ -6437,7 +6492,8 @@
     "code": "ADM",
     "confidence": 0.95,
     "why": "Matched: sso, saml, okta, sign-on, login, password",
-    "runner_up": "WFL"
+    "runner_up": "WFL",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6449,6 +6505,7 @@
   },
   {
    "title": "Regional / group-level admin delegation",
+   "key": "Regional / group-level admin delegation",
    "raw_ids": [
     "R0260",
     "R0266",
@@ -6477,7 +6534,8 @@
     "code": "ADM",
     "confidence": 1.0,
     "why": "Matched: admin, staff, delegation",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "ADM-454",
@@ -6489,6 +6547,7 @@
   },
   {
    "title": "Configurable approval workflows",
+   "key": "Configurable approval workflows",
    "raw_ids": [
     "R0284"
    ],
@@ -6512,7 +6571,8 @@
     "code": "WFL",
     "confidence": 1.0,
     "why": "Matched: approval, workflows",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6524,6 +6584,7 @@
   },
   {
    "title": "Dark mode for night use",
+   "key": "Dark mode for night use",
    "raw_ids": [
     "R0214"
    ],
@@ -6549,7 +6610,8 @@
     "code": "MOB",
     "confidence": 0.88,
     "why": "Matched: phone, text, dark mode",
-    "runner_up": "ADM"
+    "runner_up": "ADM",
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6561,6 +6623,7 @@
   },
   {
    "title": "Let site managers administer only their own location",
+   "key": "Let site managers administer only their own location",
    "raw_ids": [
     "R0162"
    ],
@@ -6586,7 +6649,8 @@
     "code": "ADM",
     "confidence": 1.0,
     "why": "Matched: administer",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",
@@ -6598,6 +6662,7 @@
   },
   {
    "title": "Pull employee data from Workday",
+   "key": "Pull employee data from Workday",
    "raw_ids": [
     "R0018"
    ],
@@ -6623,7 +6688,8 @@
     "code": "INT",
     "confidence": 1.0,
     "why": "Matched: workday",
-    "runner_up": null
+    "runner_up": null,
+    "source": "rules"
    },
    "jira": {
     "jira_id": "",

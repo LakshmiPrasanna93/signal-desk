@@ -8,11 +8,14 @@ Customer requests arrive through CSM intake forms, recorded calls and NPS commen
 
 > Prototype on synthetic data. All companies, people and product lines are fictional.
 
+![A PM fixes a misclassified request group in the Signal Desk demo](docs/images/pm-override.png)
+<sub>A PM corrects the one group the rules got wrong. The fix flows to the owner, Jira tracking and the quarter view.</sub>
+
 ---
 
 ## Contents
 
-[Problem](#problem) · [How it works](#how-it-works) · [Who can edit](#who-can-edit) · [Results](#results) · [Product decisions](#product-decisions) · [Run it](#run-it) · [Repo structure](#repo-structure) · [What's next](#whats-next)
+[Problem](#problem) · [How it works](#how-it-works) · [Who can edit](#who-can-edit) · [Results](#results) · [Product decisions](#product-decisions) · [Run it](#run-it) · [LLM option](#llm-option) · [Repo structure](#repo-structure) · [What's next](#whats-next)
 
 ## Problem
 
@@ -52,6 +55,7 @@ Each stage is a tab in the workbook.
 | 6 Jira Tracking | Jira ID, previous → current status, target quarter, last sync |
 | 7 Quarter View | Groups and customers by product line × quarter; every ask committed this quarter and next |
 | Eval | Accuracy against a hidden answer key |
+| Edit Log | Every PM edit, logged the first run it appears |
 
 ## Who can edit
 
@@ -60,7 +64,9 @@ Each stage is a tab in the workbook.
 | Editor | PMs | Override the product line, reassign the owner to any PM, link a Jira ID, add notes (yellow columns) |
 | Commenter or viewer | Everyone else | View, filter, comment |
 
-Edits flow through formulas: override → final product line → owner → Jira tracking → quarter view.
+- Edits flow through formulas: override → final product line → owner → Jira tracking → quarter view.
+- **Edits survive re-runs.** When the pipeline rebuilds the workbook, it reads the yellow columns from the previous version and carries each edit to the matching group (matched by the requests it contains), so new data never wipes a PM's fix.
+- **Every edit is logged** in the Edit Log tab. If a group no longer exists, its edit is flagged "Needs review" instead of being dropped silently.
 
 ## Results
 
@@ -74,7 +80,8 @@ Scored against a hidden answer key the pipeline never sees. The grouping thresho
 | Product-line accuracy (groups) | 97% | 94% | 100% |
 
 - The one main-set miss ("mass update user details", classified as Workflow instead of Admin) was **80% confident**. Confidence alone would not have caught it, which is why PMs can edit.
-- Synthetic data reuses a fixed set of phrasings, so these scores are an upper bound. Real feedback is messier.
+- One known wrong merge: "Localised mobile app" absorbed a few offline-mode requests. A stricter threshold (zero wrong merges on the dev sets) was tested; on the main set it split more asks without fixing this merge, so the original setting stands.
+- Synthetic data reuses a fixed set of phrasings, so these scores are an upper bound. Real feedback is messier. [`eval/real_sample/`](eval/real_sample/README.md) has the labelling guide, template and scorer for a hand-labelled sample of real feedback, including a check of how often two PMs agree (the realistic ceiling).
 
 ## Product decisions
 
@@ -102,9 +109,29 @@ python data/generate_dataset.py 11
 python -m signal_desk.pipeline
 python -m eval.evaluate
 
-# 3. Build the workbook → output/signal_desk.xlsx
-python build_workbook.py
+# 3. Build the workbook → output/signal_desk.xlsx (keeps PM edits from the last build)
+python build_workbook.py            # add --fresh to start without previous edits
+
+# 4. Run the tests (23 tests, including a LibreOffice recalculation check)
+python -m pytest -q
 ```
+
+## LLM option
+
+The offline rules are the baseline. The same stages can use any chat-completions-compatible LLM, scored by the same eval:
+
+```bash
+export LLM_BASE_URL=https://<provider>/v1   # serves POST /chat/completions
+export LLM_API_KEY=...
+export LLM_MODEL=<model name>
+
+python -m signal_desk.pipeline --classifier llm
+python -m eval.evaluate --classifier llm     # writes output/eval_results_llm.json
+```
+
+- The LLM classifies each group against the product-line scopes and reads records the per-source parser can't.
+- A malformed answer falls back to the rules for that group, so a bad response never blocks a run.
+- Not yet scored: this prototype runs offline. The LLM must beat the rules baseline on the same answer key before it replaces them.
 
 ## Repo structure
 
@@ -117,9 +144,14 @@ signal_desk/
   group.py              stage 3: TF-IDF + agglomerative clustering
   classify.py           stage 4: product-line rules with confidence
   jira_mock.py          stage 6: deterministic mock Jira sync
+  edits.py              keeps PM edits across re-runs; Edit Log
+  llm.py                optional LLM classification and extraction
   pipeline.py           runs stages 2–6
 eval/
-  evaluate.py           grouping and classification metrics
+  evaluate.py           grouping and classification metrics vs the answer key
+  score_real.py         scores a hand-labelled sample of real feedback
+  real_sample/          labelling guide and template
+tests/                  pipeline, eval gates, PM edits, LLM fallback, workbook
 build_workbook.py       builds the workbook (stages 5 and 7 are Excel formulas)
 docs/PRD.md             product requirements
 output/                 workbook and results
@@ -127,10 +159,10 @@ output/                 workbook and results
 
 ## What's next
 
-1. LLM extraction and classification behind the same interfaces, scored by the same eval
+1. Score the LLM option against the rules baseline, then on a labelled sample of real feedback
 2. Real connectors: intake form, call transcripts, NPS tool, Jira API
-3. Keep PM edits across pipeline runs, with an edit log
-4. Notify CSMs when their customer's ask is committed or shipped
+3. Notify CSMs when their customer's ask is committed or shipped
+4. Prioritization inputs per group: ARR at stake, segment mix, renewal dates
 
 ---
 

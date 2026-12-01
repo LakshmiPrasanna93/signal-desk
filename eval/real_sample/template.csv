@@ -1,0 +1,4 @@
+raw_id,source,received_date,company,requester,raw_text,true_theme,true_product_line,second_rater_product_line
+X001,Product Intake Form,2026-10-02,Example Co A,Contact A,"Request: Export reports with filters kept. Details: Customer reports: ""Finance needs the filtered view, not 20k rows."" Business impact: Manual cleanup every week.",report-export-filters,RPT,RPT
+X002,Call Recording,2026-10-05,Example Co B,Contact B,"Customer asked whether managers could approve requests from their phone while travelling; approvals wait days today.",mobile-approvals,MOB,WFL
+X003,NPS,2026-10-09,Example Co C,Contact C,"NPS score: 4/10. Comment: ""Every leaver keeps access for weeks. Please add automatic deprovisioning.""",auto-deprovisioning,ADM,ADM

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Author** | Lakshmi Prasanna |
-| **Status** | Prototype complete (offline, synthetic data) |
+| **Status** | Prototype complete (offline, synthetic data); LLM option built, not yet scored |
 | **Last updated** | December 2026 |
 | **Type** | Internal tool · cross-functional (Customer Success, Product, Program Management) |
 
@@ -122,6 +122,10 @@ flowchart LR
 - FR-16: List every customer ask committed in the current and next quarter, with owner, Jira ID, status and customer counts.
 - FR-17: All views reflect PM edits automatically (override → final product line → owner → Jira tracking → quarter view).
 
+**Keeping PM edits**
+- FR-18: When the pipeline re-runs, carry every PM edit (override, reassignment, Jira ID, notes) to the matching group, matched by the requests it contains, not by group ID.
+- FR-19: Log each PM edit the first time a run sees it (date, group, field, from → to). If an edit's group no longer exists, flag it "Needs review" rather than dropping it.
+
 ## 8. Permissions
 
 | Role | Excel access | Can do |
@@ -131,7 +135,7 @@ flowchart LR
 
 - Access is set when the workbook is shared. No extra locking inside the file.
 - PM-editable columns are marked yellow so editors know where to work.
-- **Future:** log each PM edit (who, what, when, old → new value) so overrides are auditable and can be used to improve the classifier.
+- **Edit log:** the workbook logs each PM edit (when, group, field, old → new value). Excel does not record who typed a value, so "who" comes from the file's version history. The log also gives a labelled set of corrections for improving the classifier.
 
 ## 9. Key decisions and trade-offs
 
@@ -156,7 +160,11 @@ flowchart LR
 | Dev (seed 7) | 32 / 29 | 0.994 | 0.995 | 0.986 | 1 | 94% |
 | Dev (seed 11) | 33 / 28 | 0.998 | 1.000 | 0.989 | 0 | 100% |
 
-**Caveat:** synthetic data reuses a fixed set of phrasings per theme, so these numbers are an upper bound. The next eval step is a hand-labelled sample of real (anonymized) feedback.
+**Caveat:** synthetic data reuses a fixed set of phrasings per theme, so these numbers are an upper bound. The next step is a hand-labelled sample of 100–150 real, anonymized records. The harness for this is built (`eval/real_sample/`): a labelling guide, a template, and a scorer that also measures how often two PMs agree on the product line, which is the realistic ceiling for the model.
+
+**Threshold experiment:** a stricter grouping threshold (the loosest with zero wrong merges on both dev sets) was tested. On the main set it produced 38 groups, split 10 asks and did not fix the one wrong merge, so the original dev-chosen setting stands.
+
+**Regression gates:** the test suite fails if grouping homogeneity drops below 0.95 or product-line accuracy below 90% on any dataset (23 tests in total).
 
 **Known errors on the main set**
 - "Mass update user details from a spreadsheet" classified as Workflow (should be Admin) — "template" and "mass" pulled it toward bulk actions. This is the case the PM override exists for.
@@ -170,16 +178,17 @@ flowchart LR
 | Confidence scores give false comfort | Treat confidence as a hint only; track PM override rate as the real quality signal |
 | Product-line scopes change after a reorg | Product lines and leads live in one tab; classifier keywords or prompts are versioned with them |
 | Company names differ across sources ("Northwind" vs "Northwind Logistics") | Normalize to the CRM account ID at intake |
-| PM edits are lost when the pipeline re-runs | Store overrides by group key and re-apply them on each run (future) |
+| PM edits are lost when the pipeline re-runs | Edits are carried to the matching group on every run and logged; edits whose group disappears are flagged for review |
 | Customer quotes contain personal data | Keep the workbook internal; strip contact details before sharing outside Customer Success and Product |
 
 ## 12. Roadmap
 
-1. **LLM extraction and classification** — same stages, LLM calls behind the existing interfaces; the rules classifier becomes the baseline in the eval.
+1. **Score the LLM option** — built behind the existing interfaces (any chat-completions-compatible provider), with fallback to the rules on a malformed answer. Next: score it against the rules baseline on the same answer key, then on the real-feedback sample.
 2. **Real connectors** — intake form, call-recording transcripts, NPS tool, and the Jira API for a scheduled sync.
-3. **Persist PM edits** across runs, with an edit log.
-4. **CSM closed loop** — notify the CSM when their customer's ask is committed or shipped.
-5. **Prioritization inputs** — ARR at stake, segment mix and renewal dates per group.
+3. **CSM closed loop** — notify the CSM when their customer's ask is committed or shipped.
+4. **Prioritization inputs** — ARR at stake, segment mix and renewal dates per group.
+
+**Done since the first version:** PM edits persist across runs with an edit log; real-feedback eval harness; LLM option; regression test suite; group titles and lead quotes chosen to represent the whole group.
 
 ## 13. Open questions
 

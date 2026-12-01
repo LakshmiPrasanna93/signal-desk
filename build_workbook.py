@@ -17,6 +17,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 from signal_desk.jira_mock import CURRENT_Q, LAST_SYNC, NEXT_Q, NOT_PICKED
+from signal_desk.edits import LOG_HEADERS, carry_edits, read_previous
 from signal_desk.pipeline import run
 
 ROOT = Path(__file__).parent
@@ -110,6 +111,7 @@ def readme(wb, n_groups):
         ("6_Jira Tracking", "Mock Jira sync: ID, previous vs current status, target quarter, last synced."),
         ("7_Quarter View", "Program management: customer asks in the current and next quarter, by product line."),
         ("Eval", "Grouping and classification accuracy against the hidden answer key."),
+        ("Edit Log", "Every PM edit, logged the first run it appears. PM edits are kept when the pipeline re-runs."),
     ]
     for tab, desc in stages:
         r += 1
@@ -157,11 +159,14 @@ def readme(wb, n_groups):
             c.number_format = fmt
 
 
-def build(res, ev):
+def build(res, ev, prev=None, today=None):
     norm, groups = res["normalized"], res["groups"]
     pls, roster = res["product_lines"], res["pm_roster"]
     pl_name = {p["code"]: p["product_line"] for p in pls}
+    lead_of = {p["product_line"]: p["lead"] for p in pls}
     n = len(groups)
+    edits, raw_notes, log = carry_edits(prev, groups, pl_name, lead_of, today)
+    E = lambda g, f: edits.get(g["group_id"], {}).get(f)
 
     wb = Workbook()
     readme(wb, n)
@@ -195,7 +200,7 @@ def build(res, ev):
                 ("Requester", 18), ("Request", 40), ("Customer Quote", 55), ("Context", 30),
                 ("NPS Score", 9), ("PM Notes", 30)],
                [[x["raw_id"], x["group_id"], x["source"], d(x["received_date"]), x["company"],
-                 x["requester"], x["request"], x["customer_quote"], x["context"], x["nps_score"], None]
+                 x["requester"], x["request"], x["customer_quote"], x["context"], x["nps_score"], raw_notes.get(x["raw_id"])]
                 for x in nrows], pm_cols={"PM Notes"})
 
     # 3 grouped
@@ -207,7 +212,7 @@ def build(res, ev):
                [[g["group_id"], g["title"],
                  f"=COUNTIF('2_Normalized'!B:B,A{i})", g["n_customers"], g["n_enterprise"],
                  "\n".join(g["companies"]), "\n".join(g["requesters"]), g["sources"],
-                 "\n".join(g["anecdotes"]), d(g["first_seen"]), d(g["last_seen"]), g["avg_nps"], None]
+                 "\n".join(g["anecdotes"]), d(g["first_seen"]), d(g["last_seen"]), g["avg_nps"], E(g, "notes_grouped")]
                 for i, g in enumerate(groups, 2)],
                pm_cols={"PM Notes"}, calc_cols={"# Requests"}, max_height=180)
 
@@ -218,7 +223,7 @@ def build(res, ev):
         rows.append([g["group_id"], g["title"], f"=INDEX('3_Grouped'!D:D,MATCH(A{i},'3_Grouped'!A:A,0))",
                      pl_name.get(c["code"], "Unclassified"), c["confidence"],
                      pl_name.get(c["runner_up"], "") if c["runner_up"] else "",
-                     c["why"], None, f'=IF(H{i}<>"",H{i},D{i})', None])
+                     c["why"], E(g, "pl_override"), f'=IF(H{i}<>"",H{i},D{i})', E(g, "notes_classified")])
     ws = sheet(wb, "4_Classified",
                [("Group ID", 9), ("Request", 36), ("# Customers", 11), ("Suggested Product Line", 24),
                 ("Confidence", 11), ("Runner-up", 22), ("Why", 40), ("Product Line Override", 24),
@@ -238,8 +243,8 @@ def build(res, ev):
                      f"=INDEX('3_Grouped'!D:D,MATCH(A{i},'3_Grouped'!A:A,0))",
                      f"=INDEX('4_Classified'!I:I,MATCH(A{i},'4_Classified'!A:A,0))",
                      f"=IFERROR(INDEX('Product Lines'!C:C,MATCH(D{i},'Product Lines'!B:B,0)),\"Unassigned\")",
-                     None, f'=IF(F{i}<>"",F{i},E{i})',
-                     f"=IFERROR(INDEX('PM Roster'!C:C,MATCH(G{i},'PM Roster'!A:A,0)),\"\")", None])
+                     E(g, "reassign"), f'=IF(F{i}<>"",F{i},E{i})',
+                     f"=IFERROR(INDEX('PM Roster'!C:C,MATCH(G{i},'PM Roster'!A:A,0)),\"\")", E(g, "notes_routed")])
     ws = sheet(wb, "5_Routed",
                [("Group ID", 9), ("Request", 36), ("# Customers", 11), ("Product Line", 24),
                 ("Product Line Lead", 18), ("Reassign To", 18), ("Owner", 18), ("Owner's Team", 24),
@@ -258,9 +263,9 @@ def build(res, ev):
                      f"=INDEX('5_Routed'!D:D,MATCH(A{i},'5_Routed'!A:A,0))",
                      f"=INDEX('5_Routed'!G:G,MATCH(A{i},'5_Routed'!A:A,0))",
                      f"=INDEX('3_Grouped'!D:D,MATCH(A{i},'3_Grouped'!A:A,0))",
-                     j["jira_id"] or None, j["prev_status"] or None, j["status"] or None,
+                     E(g, "jira_id") or j["jira_id"] or None, j["prev_status"] or None, j["status"] or None,
                      f'=IF(AND(G{i}<>"",G{i}<>H{i}),G{i}&" → "&H{i},"")',
-                     j["quarter"], d(j["last_synced"]), None])
+                     j["quarter"], d(j["last_synced"]), E(g, "notes_jira")])
     ws = sheet(wb, "6_Jira Tracking",
                [("Group ID", 9), ("Request", 36), ("Product Line", 24), ("Owner", 18), ("# Customers", 11),
                 ("Jira ID", 11), ("Previous Status", 13), ("Current Status", 13), ("Changed Since Last Sync", 22),
@@ -272,6 +277,7 @@ def build(res, ev):
 
     quarter_view(wb, groups, pls)
     eval_tab(wb, ev)
+    edit_log(wb, log)
     return wb
 
 
@@ -419,13 +425,31 @@ def eval_tab(wb, ev):
                                     "are an upper bound. Real feedback is messier.")).font = NOTE
 
 
-def main():
+def edit_log(wb, log):
+    rows = [[r.get(h) for h in LOG_HEADERS] for r in log]
+    ws = sheet(wb, "Edit Log", list(zip(LOG_HEADERS, [12, 9, 40, 22, 24, 24, 30])), rows)
+    for r in range(2, len(rows) + 2):
+        ws.cell(row=r, column=1).number_format = "yyyy-mm-dd"
+    if not rows:
+        ws["A2"] = "No PM edits yet. Edits to yellow columns appear here after the next pipeline run."
+        ws["A2"].font = NOTE
+    return ws
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description="Build the Signal Desk workbook.")
+    ap.add_argument("--out", default=str(OUT), help="workbook path (default: output/signal_desk.xlsx)")
+    ap.add_argument("--fresh", action="store_true", help="ignore PM edits in the existing workbook")
+    args = ap.parse_args(argv)
+    out = Path(args.out)
+    prev = None if args.fresh else read_previous(out)  # keep PM edits from the last run
     res = run()
     ev = json.loads((ROOT / "output" / "eval_results.json").read_text())
-    wb = build(res, ev)
-    OUT.parent.mkdir(exist_ok=True)
-    wb.save(OUT)
-    print(OUT)
+    wb = build(res, ev, prev)
+    out.parent.mkdir(exist_ok=True)
+    wb.save(out)
+    print(out if prev else f"{out}  (fresh build: no previous PM edits)")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Stage 6: mock Jira sync.
 
-Stands in for a periodic Jira API pull. Deterministic per group title, so IDs are
+Stands in for a periodic Jira API pull. Deterministic per group key, so IDs are
 stable across runs. Two sync snapshots (previous and current) let the tracker show
 what changed since the last refresh. Groups with more customers are more likely to
 have been picked up, as they would be in practice.
@@ -28,7 +28,7 @@ def _rng(key):
 
 
 def sync(group, pl_code):
-    r = _rng(group["title"])
+    r = _rng(group.get("key", group["title"]))
     p_picked = min(0.95, 0.25 + 0.08 * group["n_customers"])
     if r.random() > p_picked:
         return {"jira_id": "", "status": "", "prev_status": "", "quarter": NOT_PICKED,

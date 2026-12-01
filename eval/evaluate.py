@@ -15,8 +15,8 @@ from signal_desk.pipeline import ROOT, run
 PL_CODES = ["ADM", "RPT", "INT", "WFL", "MOB"]
 
 
-def evaluate(data_dir):
-    res = run(data_dir)
+def evaluate(data_dir, classifier="rules"):
+    res = run(data_dir, classifier=classifier)
     with open(data_dir / "answer_key.csv", encoding="utf-8") as f:
         key = {r["raw_id"]: r for r in csv.DictReader(f)}
     norm, groups = res["normalized"], res["groups"]
@@ -67,9 +67,13 @@ def evaluate(data_dir):
 
 
 if __name__ == "__main__":
-    out = {"main": evaluate(ROOT / "data")}
+    import argparse
+    ap = argparse.ArgumentParser(description="Score the pipeline against the answer key.")
+    ap.add_argument("--classifier", choices=["rules", "llm"], default="rules")
+    clf = ap.parse_args().classifier
+    out = {"main": evaluate(ROOT / "data", clf)}
     for d in sorted((ROOT / "data").glob("dev_seed*")):
-        out[d.name] = evaluate(d)
+        out[d.name] = evaluate(d, clf)
     for name, r in out.items():
         print(f"{name:12s} groups {r['groups']}/{r['true_themes']}  ARI {r['ari']}  "
               f"homog {r['homogeneity']}  compl {r['completeness']}  "
@@ -77,4 +81,5 @@ if __name__ == "__main__":
               f"class acc (groups) {r['class_accuracy_groups']}  (requests) {r['class_accuracy_requests']}")
     for m in out["main"]["misclassified"]:
         print("  MISS", m)
-    (ROOT / "output" / "eval_results.json").write_text(json.dumps(out, indent=1))
+    name = "eval_results.json" if clf == "rules" else f"eval_results_{clf}.json"
+    (ROOT / "output" / name).write_text(json.dumps(out, indent=1))

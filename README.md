@@ -6,7 +6,7 @@ Customer asks come in through intake forms, sales and success calls, and NPS sur
 
 > Prototype on synthetic data. All companies, people and product lines are fictional.
 
-📄 [Product requirements (PRD)](docs/PRD.md) · 📊 [Workbook](output/signal_desk.xlsx)
+▶ [Try the interactive demo](https://lakshmiprasanna93.github.io/#signal-desk) · 📄 [Product requirements (PRD)](docs/PRD.md) · 📊 [Workbook](output/signal_desk.xlsx)
 
 ---
 

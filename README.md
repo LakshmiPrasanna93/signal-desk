@@ -80,7 +80,7 @@ Scored against a hidden answer key the pipeline never sees. The grouping thresho
 | Product-line accuracy (groups) | 97% | 94% | 100% |
 
 - The one main-set miss ("mass update user details", classified as Workflow instead of Admin) was **80% confident**. Confidence alone would not have caught it, which is why PMs can edit.
-- One known wrong merge: "Localised mobile app" absorbed a few offline-mode requests. A stricter threshold (zero wrong merges on the dev sets) was tested; on the main set it split more asks without fixing this merge, so the original setting stands.
+- **Two of 33 groups (6%) contain a wrong merge, just missing the PRD target of ≤ 5%:** "Localised mobile app" absorbed four requests from two other themes, and "Mass update user details" absorbed one recurring-task request. A stricter threshold (zero wrong merges on the dev sets) was tested; on the main set it split more asks without fixing the "Localised mobile app" merge, so the original setting stands.
 - Synthetic data reuses a fixed set of phrasings, so these scores are an upper bound. Real feedback is messier. [`eval/real_sample/`](eval/real_sample/README.md) has the labelling guide, template and scorer for a hand-labelled sample of real feedback, including a check of how often two PMs agree (the realistic ceiling).
 
 ## Product decisions

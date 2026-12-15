@@ -162,7 +162,7 @@ flowchart LR
 
 **Caveat:** synthetic data reuses a fixed set of phrasings per theme, so these numbers are an upper bound. The next step is a hand-labelled sample of 100–150 real, anonymized records. The harness for this is built (`eval/real_sample/`): a labelling guide, a template, and a scorer that also measures how often two PMs agree on the product line, which is the realistic ceiling for the model.
 
-**Threshold experiment:** a stricter grouping threshold (the loosest with zero wrong merges on both dev sets) was tested. On the main set it produced 38 groups, split 10 asks and did not fix the one wrong merge, so the original dev-chosen setting stands.
+**Threshold experiment:** a stricter grouping threshold (the loosest with zero wrong merges on both dev sets) was tested. On the main set it produced 38 groups, split 10 asks and did not fix the "Localised mobile app" merge, so the original dev-chosen setting stands.
 
 **Regression gates:** the test suite fails if grouping homogeneity drops below 0.95 or product-line accuracy below 90% on any dataset (23 tests in total).
 

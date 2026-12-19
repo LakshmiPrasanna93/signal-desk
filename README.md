@@ -15,7 +15,7 @@ Customer requests arrive through CSM intake forms, recorded calls and NPS commen
 
 ## Contents
 
-[Problem](#problem) · [How it works](#how-it-works) · [Who can edit](#who-can-edit) · [Results](#results) · [Product decisions](#product-decisions) · [Run it](#run-it) · [LLM option](#llm-option) · [Repo structure](#repo-structure) · [What's next](#whats-next)
+[Problem](#problem) · [How it works](#how-it-works) · [Who can edit](#who-can-edit) · [Results](#results) · [Measuring success](#measuring-success) · [Product decisions](#product-decisions) · [Run it](#run-it) · [LLM option](#llm-option) · [Repo structure](#repo-structure) · [What's next](#whats-next)
 
 ## Problem
 
@@ -82,6 +82,22 @@ Scored against a hidden answer key the pipeline never sees. The grouping thresho
 - The one main-set miss ("mass update user details", classified as Workflow instead of Admin) was **80% confident**. Confidence alone would not have caught it, which is why PMs can edit.
 - **Two of 33 groups (6%) contain a wrong merge, just missing the PRD target of ≤ 5%:** "Localised mobile app" absorbed four requests from two other themes, and "Mass update user details" absorbed one recurring-task request. A stricter threshold (zero wrong merges on the dev sets) was tested; on the main set it split more asks without fixing the "Localised mobile app" merge, so the original setting stands.
 - Synthetic data reuses a fixed set of phrasings, so these scores are an upper bound. Real feedback is messier. [`eval/real_sample/`](eval/real_sample/README.md) has the labelling guide, template and scorer for a hand-labelled sample of real feedback, including a check of how often two PMs agree (the realistic ceiling).
+
+## Measuring success
+
+The results above show the prototype works on synthetic data. In production, success means PMs spend less time triaging and trust what lands in their queue. Each metric below keeps what has been measured apart from what is proposed.
+
+| Metric | Measured in this prototype | Production target | How it's measured in production |
+|---|---|---|---|
+| Classification accuracy | 97% of groups, 99.3% of requests (main set); 94–100% on dev sets | ≥ 90% of groups on real feedback, within 5 points of PM-to-PM agreement | Monthly: score 100–150 hand-labelled real records with [`eval/score_real.py`](eval/real_sample/README.md) |
+| Time saved per PM | Not measured. Baseline assumption: ~2 min to read, group and route each request by hand, so ~10 PM-hours per 300 requests | ≥ 70% less triage time per cycle | Pilot: PMs log triage time for two cycles before and two after |
+| Human override rate | 1 of 33 groups needs a product-line fix (3%) | ≤ 10% of groups per cycle, trending down | Edit Log: overrides ÷ groups, per cycle and product line |
+| Cost per feedback item | Rules: near zero (300 requests in under 1 second on a laptop). LLM option: ~47 input and ~3 output tokens per request, estimated from the real prompts | ≤ $0.01 per item, all-in | Provider billing ÷ items processed, per month |
+
+- **Override rate needs a guardrail.** A low rate can mean PMs stopped checking, so it is read alongside the monthly accuracy sample, not on its own.
+- **Cost estimate:** 33 group calls ≈ 14,000 input + 1,000 output tokens per 300 requests. At an example price of $3 / $15 per million input / output tokens, that is about $0.0002 per request. Real call transcripts are longer, so the target leaves headroom.
+
+Full definitions, formulas and decision rules are in [PRD §5](docs/PRD.md#5-success-metrics).
 
 ## Product decisions
 

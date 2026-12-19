@@ -54,18 +54,40 @@ The output stays in Excel, one tab per stage, because that is where the people i
 
 ## 5. Success metrics
 
-| Metric | Target | Prototype result |
-|---|---|---|
-| Wrong merges (groups mixing two different asks) | ≤ 5% of groups | 2 of 33 (6%) — just misses target |
-| Grouping homogeneity | ≥ 0.95 | 0.987 |
-| Product-line classification accuracy (groups) | ≥ 90% | 97% (32 of 33) |
-| Requests that reach an owner without manual routing | 100% | 100% |
-| Groups with a linked Jira ticket | Tracked, no target | 21 of 33 |
-| Jira status freshness | ≤ 7 days | Weekly mock sync |
-| PM override rate (production signal) | Trend down over time | n/a in prototype |
-| Time from request received to owner assigned (production) | < 1 day (from days/weeks) | n/a in prototype |
+Two kinds of numbers, kept apart: **5.1** is what the prototype has actually scored on synthetic data with a hidden answer key. **5.2** is how success would be measured once real feedback flows through it. Nothing in 5.2 has been measured yet.
 
-In production, the **PM override rate** is the main quality signal for classification: a rising rate means the classifier is drifting or product-line scopes have changed.
+### 5.1 Evaluated now (prototype, synthetic data)
+
+| Metric | Target | Result (main set) | Dev sets (seed 7 / seed 11) |
+|---|---|---|---|
+| Product-line classification accuracy (groups) | ≥ 90% | 97% (32 of 33) | 94% / 100% |
+| Product-line classification accuracy (requests) | — | 99.3% | 98.7% / 100% |
+| Wrong merges (groups mixing two different asks) | ≤ 5% of groups | 2 of 33 (6%), just misses target | 1 / 0 |
+| Grouping homogeneity | ≥ 0.95 | 0.987 | 0.995 / 1.000 |
+| Requests that reach an owner without manual routing | 100% | 100% | 100% / 100% |
+| Groups that would need a PM product-line override | — | 1 of 33 (3%) | — |
+| Rules pipeline runtime, 300 requests | — | Under 1 second on a laptop | — |
+| LLM tokens per request (estimated from the real prompts; LLM not yet scored) | — | ~47 input, ~3 output | — |
+
+Synthetic data reuses a fixed set of phrasings, so these are an upper bound (see §10).
+
+### 5.2 Proposed for production
+
+| Metric | Definition | Baseline | Target | Source and cadence |
+|---|---|---|---|---|
+| **Classification accuracy** | Share of groups whose final product line matches a PM-labelled answer | Set by the first real sample; ceiling = how often two PMs agree | ≥ 90% of groups, and within 5 points of PM-to-PM agreement | 100–150 hand-labelled real records per month, scored with `eval/score_real.py` |
+| **Time saved per PM** | Manual triage minutes per cycle minus Signal Desk triage minutes per cycle (reviewing groups, fixing, linking Jira) | Assumption, not measured: ~2 min per request by hand, so ~10 PM-hours per 300 requests | ≥ 70% less triage time per cycle | Pilot: PMs log triage time for two cycles before and two after rollout |
+| **Human override rate** | Product-line overrides ÷ groups, per cycle and per product line (reassignments tracked separately) | 3% in the prototype | ≤ 10% of groups per cycle, trending down | Edit Log, every run |
+| **Cost per feedback item** | (input tokens × input price + output tokens × output price + infrastructure) ÷ items processed | Rules: near zero. LLM: ~$0.0002 per item at an example price of $3 / $15 per million input / output tokens | ≤ $0.01 per item, all-in | Provider billing ÷ items processed, monthly |
+| Time from request received to owner assigned | Hours from the source timestamp to the owner column filled | Days to weeks today (manual) | < 1 day | Workbook timestamps, every run |
+
+**Cost working (LLM option).** One classification call per group. On the main set, 33 calls ≈ 14,000 input tokens and ~1,000 output tokens for 300 requests (token counts estimated at ~4 characters per token from the actual prompts). At the example price above, that is about $0.06 per run. Extraction calls only run for records the parser can't read, which was none on synthetic data. Real call transcripts are longer, so the target leaves 50× headroom; group text is capped at 6,000 characters per call.
+
+**How to read them together**
+- **Override rate is the main live quality signal**, because PMs fix classifications in their own queue. A rising rate means the classifier is drifting or product-line scopes have changed.
+- **A low override rate is not enough on its own.** It can also mean PMs stopped checking. It is read alongside the monthly accuracy sample: if accuracy drops while overrides stay flat, review adoption before the model.
+- **Time saved must not come from skipped review.** If triage time falls but override rate and accuracy both drop, the time saving is not real.
+- **The LLM option replaces the rules only if** it beats them on accuracy on the same answer key and the real sample, at a cost per item inside the target.
 
 ## 6. Solution overview
 

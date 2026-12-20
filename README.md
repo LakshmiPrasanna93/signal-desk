@@ -2,11 +2,7 @@
 
 **Turn scattered customer requests into owned, tracked, quarter-planned work.**
 
-Customer requests arrive through CSM intake forms, recorded calls and NPS comments. Today someone pastes them into a spreadsheet, groups them by hand and guesses the owning team, and the customer's own words get lost on the way. Signal Desk automates that pipeline end to end. The output stays in Excel, where Customer Success, Product and Program Management already work.
-
 [**Try the interactive demo**](https://lakshmiprasanna93.github.io/#signal-desk) · [Read the PRD](docs/PRD.md) · [Download the workbook](https://github.com/LakshmiPrasanna93/signal-desk/raw/main/output/signal_desk.xlsx)
-
-> Prototype on synthetic data. All companies, people and product lines are fictional.
 
 ![A PM fixes a misclassified request group in the Signal Desk demo](docs/images/pm-override.png)
 <sub>A PM corrects the one group the rules got wrong. The fix flows to the owner, Jira tracking and the quarter view.</sub>
@@ -15,9 +11,17 @@ Customer requests arrive through CSM intake forms, recorded calls and NPS commen
 
 ## Contents
 
-[Problem](#problem) · [How it works](#how-it-works) · [Who can edit](#who-can-edit) · [Results](#results) · [Measuring success](#measuring-success) · [Product decisions](#product-decisions) · [Run it](#run-it) · [LLM option](#llm-option) · [Repo structure](#repo-structure) · [What's next](#whats-next)
+[Executive summary](#executive-summary) · [Problem and target user](#problem-and-target-user) · [My role](#my-role) · [Product decisions](#product-decisions) · [Evidence and results](#evidence-and-results) · [Limitations](#limitations) · [Next decision](#next-decision) · [Technical documentation](#technical-documentation)
 
-## Problem
+## Executive summary
+
+Customer requests arrive through CSM intake forms, recorded calls and NPS comments. Today someone pastes them into a spreadsheet, groups them by hand and guesses the owning team, and the customer's own words get lost on the way. Signal Desk automates that pipeline end to end: it groups similar requests, counts unique customers, keeps their quotes, suggests the product line, routes each group to an owner, tracks the linked Jira ticket and shows what is committed per quarter. The output stays in Excel, where Customer Success, Product and Program Management already work.
+
+On 300 synthetic requests from 40 companies it classifies 97% of request groups to the right product line, and PMs can fix the rest in place without losing their edits on the next run.
+
+## Problem and target user
+
+**Who:** Customer Success (CSMs who log requests), PMs and product line leads (who own and prioritise them) and Program Management (who track what ships each quarter).
 
 | Today | Result |
 |---|---|
@@ -27,7 +31,82 @@ Customer requests arrive through CSM intake forms, recorded calls and NPS commen
 | The product line depends on who triages | Asks land with the wrong team, or no team |
 | No link from ask → Jira → quarter | Program management can't say which customer asks ship this quarter |
 
-## How it works
+## My role
+
+Author of the [PRD](docs/PRD.md) and builder of the prototype: problem framing, the pipeline design, the evaluation against a hidden answer key, and the Excel workbook PMs edit.
+
+## Product decisions
+
+- **Excel, not a dashboard.** Every user already works there, and each stage stays inspectable.
+- **No review gate.** Owners fix misfits in their own queue; no central reviewer approves every group.
+- **Precision over recall in grouping.** A wrong merge hides demand; an extra split is easy to spot.
+- **Unique customers, not request volume.** One loud customer shouldn't look like broad demand.
+- **Offline first.** TF-IDF clustering and keyword rules run anywhere and set the baseline an LLM version must beat.
+
+**Who can edit**
+
+| Excel access | Who | Can do |
+|---|---|---|
+| Editor | PMs | Override the product line, reassign the owner to any PM, link a Jira ID, add notes (yellow columns) |
+| Commenter or viewer | Everyone else | View, filter, comment |
+
+- Edits flow through formulas: override → final product line → owner → Jira tracking → quarter view.
+- **Edits survive re-runs.** When the pipeline rebuilds the workbook, it reads the yellow columns from the previous version and carries each edit to the matching group (matched by the requests it contains), so new data never wipes a PM's fix.
+- **Every edit is logged** in the Edit Log tab. If a group no longer exists, its edit is flagged "Needs review" instead of being dropped silently.
+
+Full trade-offs are in the [PRD](docs/PRD.md#9-key-decisions-and-trade-offs).
+
+## Evidence and results
+
+Scored against a hidden answer key the pipeline never sees. The grouping threshold was tuned on two separate dev sets, then run once on the main set.
+
+| | Main set | Dev set (seed 7) | Dev set (seed 11) |
+|---|---|---|---|
+| Groups / true themes | 33 / 29 | 32 / 29 | 33 / 28 |
+| Grouping homogeneity (1 = no wrong merges) | 0.987 | 0.995 | 1.000 |
+| Grouping completeness (1 = no splits) | 0.979 | 0.986 | 0.989 |
+| Product-line accuracy (groups) | 97% | 94% | 100% |
+
+- The one main-set miss ("mass update user details", classified as Workflow instead of Admin) was **80% confident**. Confidence alone would not have caught it, which is why PMs can edit.
+- **Two of 33 groups (6%) contain a wrong merge, just missing the PRD target of ≤ 5%:** "Localised mobile app" absorbed four requests from two other themes, and "Mass update user details" absorbed one recurring-task request. A stricter threshold (zero wrong merges on the dev sets) was tested; on the main set it split more asks without fixing the "Localised mobile app" merge, so the original setting stands.
+- Synthetic data reuses a fixed set of phrasings, so these scores are an upper bound. Real feedback is messier. [`eval/real_sample/`](eval/real_sample/README.md) has the labelling guide, template and scorer for a hand-labelled sample of real feedback, including a check of how often two PMs agree (the realistic ceiling).
+
+### Measuring success
+
+The results above show the prototype works on synthetic data. In production, success means PMs spend less time triaging and trust what lands in their queue. Each metric below keeps what has been measured apart from what is proposed.
+
+| Metric | Measured in this prototype | Production target | How it's measured in production |
+|---|---|---|---|
+| Classification accuracy | 97% of groups, 99.3% of requests (main set); 94–100% on dev sets | ≥ 90% of groups on real feedback, within 5 points of PM-to-PM agreement | Monthly: score 100–150 hand-labelled real records with [`eval/score_real.py`](eval/real_sample/README.md) |
+| Time saved per PM | Not measured. Baseline assumption: ~2 min to read, group and route each request by hand, so ~10 PM-hours per 300 requests | ≥ 70% less triage time per cycle | Pilot: PMs log triage time for two cycles before and two after |
+| Human override rate | 1 of 33 groups needs a product-line fix (3%) | ≤ 10% of groups per cycle, trending down | Edit Log: overrides ÷ groups, per cycle and product line |
+| Cost per feedback item | Rules: near zero (300 requests in under 1 second on a laptop). LLM option: ~47 input and ~3 output tokens per request, estimated from the real prompts | ≤ $0.01 per item, all-in | Provider billing ÷ items processed, per month |
+
+- **Override rate needs a guardrail.** A low rate can mean PMs stopped checking, so it is read alongside the monthly accuracy sample, not on its own.
+- **Cost estimate:** 33 group calls ≈ 14,000 input + 1,000 output tokens per 300 requests. At an example price of $3 / $15 per million input / output tokens, that is about $0.0002 per request. Real call transcripts are longer, so the target leaves headroom.
+
+Full definitions, formulas and decision rules are in [PRD §5](docs/PRD.md#5-success-metrics).
+
+## Limitations
+
+- **Prototype on synthetic data.** All companies, people and product lines are fictional. Synthetic data reuses a fixed set of phrasings, so the scores above are an upper bound.
+- **Grouping misses its own target.** Two of 33 groups (6%) contain a wrong merge, against a PRD target of ≤ 5%.
+- **Time saved is not measured.** The ~10 PM-hours per 300 requests figure is a stated assumption, not an observation.
+- **The LLM option is built but not scored.** It must beat the rules baseline on the same answer key before it replaces them.
+- **No real connectors yet.** Intake form, call transcripts, NPS tool and Jira are simulated; Jira sync is a deterministic mock.
+
+## Next decision
+
+**Score the LLM option against the rules baseline, then on a labelled sample of real feedback.** That decides whether the LLM replaces the rules, and the real-feedback score tests whether the synthetic results hold.
+
+After that:
+1. Real connectors: intake form, call transcripts, NPS tool, Jira API
+2. Notify CSMs when their customer's ask is committed or shipped
+3. Prioritization inputs per group: ARR at stake, segment mix, renewal dates
+
+## Technical documentation
+
+### How it works
 
 ```mermaid
 flowchart LR
@@ -57,59 +136,7 @@ Each stage is a tab in the workbook.
 | Eval | Accuracy against a hidden answer key |
 | Edit Log | Every PM edit, logged the first run it appears |
 
-## Who can edit
-
-| Excel access | Who | Can do |
-|---|---|---|
-| Editor | PMs | Override the product line, reassign the owner to any PM, link a Jira ID, add notes (yellow columns) |
-| Commenter or viewer | Everyone else | View, filter, comment |
-
-- Edits flow through formulas: override → final product line → owner → Jira tracking → quarter view.
-- **Edits survive re-runs.** When the pipeline rebuilds the workbook, it reads the yellow columns from the previous version and carries each edit to the matching group (matched by the requests it contains), so new data never wipes a PM's fix.
-- **Every edit is logged** in the Edit Log tab. If a group no longer exists, its edit is flagged "Needs review" instead of being dropped silently.
-
-## Results
-
-Scored against a hidden answer key the pipeline never sees. The grouping threshold was tuned on two separate dev sets, then run once on the main set.
-
-| | Main set | Dev set (seed 7) | Dev set (seed 11) |
-|---|---|---|---|
-| Groups / true themes | 33 / 29 | 32 / 29 | 33 / 28 |
-| Grouping homogeneity (1 = no wrong merges) | 0.987 | 0.995 | 1.000 |
-| Grouping completeness (1 = no splits) | 0.979 | 0.986 | 0.989 |
-| Product-line accuracy (groups) | 97% | 94% | 100% |
-
-- The one main-set miss ("mass update user details", classified as Workflow instead of Admin) was **80% confident**. Confidence alone would not have caught it, which is why PMs can edit.
-- **Two of 33 groups (6%) contain a wrong merge, just missing the PRD target of ≤ 5%:** "Localised mobile app" absorbed four requests from two other themes, and "Mass update user details" absorbed one recurring-task request. A stricter threshold (zero wrong merges on the dev sets) was tested; on the main set it split more asks without fixing the "Localised mobile app" merge, so the original setting stands.
-- Synthetic data reuses a fixed set of phrasings, so these scores are an upper bound. Real feedback is messier. [`eval/real_sample/`](eval/real_sample/README.md) has the labelling guide, template and scorer for a hand-labelled sample of real feedback, including a check of how often two PMs agree (the realistic ceiling).
-
-## Measuring success
-
-The results above show the prototype works on synthetic data. In production, success means PMs spend less time triaging and trust what lands in their queue. Each metric below keeps what has been measured apart from what is proposed.
-
-| Metric | Measured in this prototype | Production target | How it's measured in production |
-|---|---|---|---|
-| Classification accuracy | 97% of groups, 99.3% of requests (main set); 94–100% on dev sets | ≥ 90% of groups on real feedback, within 5 points of PM-to-PM agreement | Monthly: score 100–150 hand-labelled real records with [`eval/score_real.py`](eval/real_sample/README.md) |
-| Time saved per PM | Not measured. Baseline assumption: ~2 min to read, group and route each request by hand, so ~10 PM-hours per 300 requests | ≥ 70% less triage time per cycle | Pilot: PMs log triage time for two cycles before and two after |
-| Human override rate | 1 of 33 groups needs a product-line fix (3%) | ≤ 10% of groups per cycle, trending down | Edit Log: overrides ÷ groups, per cycle and product line |
-| Cost per feedback item | Rules: near zero (300 requests in under 1 second on a laptop). LLM option: ~47 input and ~3 output tokens per request, estimated from the real prompts | ≤ $0.01 per item, all-in | Provider billing ÷ items processed, per month |
-
-- **Override rate needs a guardrail.** A low rate can mean PMs stopped checking, so it is read alongside the monthly accuracy sample, not on its own.
-- **Cost estimate:** 33 group calls ≈ 14,000 input + 1,000 output tokens per 300 requests. At an example price of $3 / $15 per million input / output tokens, that is about $0.0002 per request. Real call transcripts are longer, so the target leaves headroom.
-
-Full definitions, formulas and decision rules are in [PRD §5](docs/PRD.md#5-success-metrics).
-
-## Product decisions
-
-- **Excel, not a dashboard.** Every user already works there, and each stage stays inspectable.
-- **No review gate.** Owners fix misfits in their own queue; no central reviewer approves every group.
-- **Precision over recall in grouping.** A wrong merge hides demand; an extra split is easy to spot.
-- **Unique customers, not request volume.** One loud customer shouldn't look like broad demand.
-- **Offline first.** TF-IDF clustering and keyword rules run anywhere and set the baseline an LLM version must beat.
-
-Full trade-offs are in the [PRD](docs/PRD.md#9-key-decisions-and-trade-offs).
-
-## Run it
+### Run it
 
 Requires Python 3.10+.
 
@@ -132,7 +159,7 @@ python build_workbook.py            # add --fresh to start without previous edit
 python -m pytest -q
 ```
 
-## LLM option
+### LLM option
 
 The offline rules are the baseline. The same stages can use any chat-completions-compatible LLM, scored by the same eval:
 
@@ -149,7 +176,7 @@ python -m eval.evaluate --classifier llm     # writes output/eval_results_llm.js
 - A malformed answer falls back to the rules for that group, so a bad response never blocks a run.
 - Not yet scored: this prototype runs offline. The LLM must beat the rules baseline on the same answer key before it replaces them.
 
-## Repo structure
+### Repo structure
 
 ```
 data/
@@ -172,13 +199,6 @@ build_workbook.py       builds the workbook (stages 5 and 7 are Excel formulas)
 docs/PRD.md             product requirements
 output/                 workbook and results
 ```
-
-## What's next
-
-1. Score the LLM option against the rules baseline, then on a labelled sample of real feedback
-2. Real connectors: intake form, call transcripts, NPS tool, Jira API
-3. Notify CSMs when their customer's ask is committed or shipped
-4. Prioritization inputs per group: ARR at stake, segment mix, renewal dates
 
 ---
 

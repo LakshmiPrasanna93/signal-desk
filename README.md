@@ -33,7 +33,12 @@ On 300 synthetic requests from 40 companies it classifies 97% of request groups 
 
 ## My role
 
-Author of the [PRD](docs/PRD.md) and builder of the prototype: problem framing, the pipeline design, the evaluation against a hidden answer key, and the Excel workbook PMs edit.
+| | |
+|---|---|
+| **My contribution** | I chose the problem and made the product calls: which three sources to combine, Excel instead of a dashboard, no review gate, and edit access for PMs only. |
+| **Development** | AI-assisted, under my direction. |
+| **AI in the product** | **Not in the demo or the results.** Both use text clustering and keyword rules. An optional LLM classifier is built, but it hasn't been scored. |
+| **Evidence and docs** | [PRD](docs/PRD.md) · [accuracy against a hidden answer key](#evidence-and-results), on synthetic data · 23 tests. Not tried on real feedback yet. |
 
 ## Product decisions
 

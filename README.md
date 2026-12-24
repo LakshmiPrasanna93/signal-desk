@@ -41,6 +41,7 @@ Author of the [PRD](docs/PRD.md) and builder of the prototype: problem framing, 
 - **No review gate.** Owners fix misfits in their own queue; no central reviewer approves every group.
 - **Precision over recall in grouping.** A wrong merge hides demand; an extra split is easy to spot.
 - **Unique customers, not request volume.** One loud customer shouldn't look like broad demand.
+- **Demand informs the roadmap; it doesn't set it.** The [decision scenario](#decision-scenario-why-the-most-requested-feature-waits-a-quarter) below shows the most-requested feature going behind two smaller asks.
 - **Offline first.** TF-IDF clustering and keyword rules run anywhere and set the baseline an LLM version must beat.
 
 **Who can edit**
@@ -55,6 +56,28 @@ Author of the [PRD](docs/PRD.md) and builder of the prototype: problem framing, 
 - **Every edit is logged** in the Edit Log tab. If a group no longer exists, its edit is flagged "Needs review" instead of being dropped silently.
 
 Full trade-offs are in the [PRD](docs/PRD.md#9-key-decisions-and-trade-offs).
+
+### Decision scenario: why the most-requested feature waits a quarter
+
+*Fictional scenario. Customer counts, ARR bands, quotes, delivery quarters and statuses come from the synthetic workbook. Renewal dates, security-review needs, the company goal, effort and capacity are assumptions added for this example; the workbook does not score priorities.*
+
+**The setup:** one shared team has 16 engineer-weeks for Q4 2026. The company goal is to win and keep larger, regulated customers. Demand alone says build scheduled email reports.
+
+| | Scheduled email reports | Public API with higher rate limits | Admin audit log |
+|---|---|---|---|
+| **Customers asking** | **21** | 8 | 5 |
+| **Revenue exposure** (renewals at risk by end of Q1) | $150–350k: two customers raised it at renewal | $100–250k: one customer raised it at renewal | **$1.5M+**: two enterprise customers renew in Q1 and need it to pass security review |
+| **Compliance risk** | Low: three customers tagged it compliance, but their quotes describe saving time | Low | **High**: four of five cite auditors or a compliance requirement |
+| **Strategic alignment** | Medium: helps every segment, wins no regulated deal | Medium: integrations make larger customers stickier | **High**: a requirement for regulated buyers |
+| **Engineering effort** | 12 weeks | 8 weeks | **6 weeks** |
+| **Workaround today** | Export and email by hand | Partial: CSV export | None: past changes can't be reconstructed |
+| **Decision** | **Q1 2027** (To Do) | **Q4 2026, second** (In Progress) | **Q4 2026, first** (In Review) |
+
+- **Audit log goes first with the fewest customers.** It protects the most revenue at risk for the least effort, and it has a deadline: it must ship before the Q1 renewals.
+- **Total ARR would have given the wrong answer.** The 21 customers asking for reports are worth $5M+, against $1.7M+ for the audit log. But in this scenario most of them would renew without scheduled reports. What counts is the revenue that depends on the decision.
+- **The second slot is a capacity call, not a clear win.** Reports beat the API on demand and slightly on revenue, but need 12 weeks and only 10 remain. The API fits in 8.
+- **The cost of waiting is real.** 21 customers keep emailing reports by hand for another quarter. Reports get a committed Q1 2027 date, and CSMs contact the two customers who raised it at renewal first.
+- **What would change the decision:** the two enterprise renewals move past Q1, an existing export satisfies their auditors, or a useful first version of reports fits in 10 weeks. The last one would put reports ahead of the API.
 
 ## Evidence and results
 

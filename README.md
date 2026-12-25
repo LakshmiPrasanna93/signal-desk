@@ -84,6 +84,20 @@ Full trade-offs are in the [PRD](docs/PRD.md#9-key-decisions-and-trade-offs).
 - **The cost of waiting is real.** 21 customers keep emailing reports by hand for another quarter. Reports get a committed Q1 2027 date, and CSMs contact the two customers who raised it at renewal first.
 - **What would change the decision:** the two enterprise renewals move past Q1, an existing export satisfies their auditors, or a useful first version of reports fits in 10 weeks. The last one would put reports ahead of the API.
 
+#### How I would check whether the decision was right
+
+***Proposed measures, not results.** The scenario is fictional, so nothing below has been measured. Targets are assumptions, set before the outcome is known.*
+
+| Question | Proposed measure | Target | Check at | If it misses |
+|---|---|---|---|---|
+| **Did customers pass their security reviews?** | The two enterprise customers whose review depends on the audit log | 2 of 2 pass, with no open audit-log finding | Each review, before renewal | Find out if the log lacked something or another gap blocked them |
+| **Were the at-risk renewals retained?** | ARR renewed ÷ ARR at risk, for those two customers | Both renew, $1.5M+ kept | End of Q1 2027 | Ask each buyer why; revisit how revenue exposure was judged |
+| **Did customers accept the later reporting date?** | CSM-logged replies from all 21 customers, plus renewals for the two who raised it | At least 17 of 21 accept Q1 2027; both renew | Replies: end of Q4 2026. Renewals: end of Q1 2027 | Bring forward a smaller first version of reports |
+| **Did delivery stay within capacity?** | Actual ÷ planned engineer-weeks, and ship dates | Both ship in Q4 2026, within the 16 weeks available (14 planned) | End of Q4 2026 | Re-estimate reports before confirming its Q1 date |
+
+- **A renewal alone doesn't prove the decision right.** Customers renew for many reasons, so I would ask both enterprise buyers whether the audit log affected their choice. If neither says yes, the revenue case was overstated, even with the ARR kept.
+- **Judge the decision and the delivery separately.** Shipping on time shows good execution. Only the first three questions show whether it was the right thing to build.
+
 ## Evidence and results
 
 Scored against a hidden answer key the pipeline never sees. The grouping threshold was tuned on two separate dev sets, then run once on the main set.

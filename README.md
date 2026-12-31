@@ -2,7 +2,7 @@
 
 **Turn scattered customer requests into owned, tracked, quarter-planned work.**
 
-[**Try the interactive demo**](https://lakshmiprasanna93.github.io/#signal-desk) · [Read the PRD](docs/PRD.md) · [Download the workbook](https://github.com/LakshmiPrasanna93/signal-desk/raw/main/output/signal_desk.xlsx)
+[**Try the interactive demo**](https://lakshmiprasanna93.github.io/signal-desk/) · [Read the PRD](docs/PRD.md) · [Download the workbook](https://github.com/LakshmiPrasanna93/signal-desk/raw/main/output/signal_desk.xlsx)
 
 ![A PM fixes a misclassified request group in the Signal Desk demo](docs/images/pm-override.png)
 <sub>A PM corrects the one group the rules got wrong. The fix flows to the owner, Jira tracking and the quarter view.</sub>
